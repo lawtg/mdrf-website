@@ -43,12 +43,12 @@ function SuspensionPage() {
         Contact the developer
       </p>
       <a
-        href="https://wa.me/2349035062181"
+        href="https://wa.me/2348035062181"
         target="_blank"
         rel="noreferrer"
         className="mt-3 text-base font-semibold text-red-400 hover:text-red-300 transition-colors"
       >
-        WhatsApp: 09035062181
+        WhatsApp: 08035062181
       </a>
 
       {/* Footer note */}
