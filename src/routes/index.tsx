@@ -43,15 +43,17 @@ function SuspensionPage() {
         Contact the developer
       </p>
       <a
-        href="mailto:thankgodchristoday@gmail.com"
+        href="https://wa.me/2349035062181"
+        target="_blank"
+        rel="noreferrer"
         className="mt-3 text-base font-semibold text-red-400 hover:text-red-300 transition-colors"
       >
-        thankgodchristoday@gmail.com
+        WhatsApp: 09035062181
       </a>
 
       {/* Footer note */}
       <p className="mt-12 text-xs text-gray-600">
-        © {new Date().getFullYear()} — Website development by Thankgod Chris
+        © {new Date().getFullYear()} — Website development by ThankGod Lawrence
       </p>
     </div>
   );
