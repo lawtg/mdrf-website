@@ -29,6 +29,6 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-## WAFFOGAD site structure
+## MDRF site structure
 
 - Keep public website pages as separate TanStack file routes, with shared visual and navigation elements under `src/components/site`; this preserves accessible navigation and page-specific metadata as the site grows.

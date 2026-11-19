@@ -5,10 +5,10 @@ import { SiteLayout, WorkPage } from "@/components/site/site";
 export const Route = createFileRoute("/work")({
   head: () => ({
     meta: [
-      { title: "Our Work | WAFFOGAD Focus Areas" },
-      { name: "description", content: "Explore WAFFOGAD’s focus on open governance, democracy, and sustainable development." },
-      { property: "og:title", content: "Our Work | WAFFOGAD Focus Areas" },
-      { property: "og:description", content: "Explore WAFFOGAD’s focus on open governance, democracy, and sustainable development." },
+      { title: "Our Work | MDRF Focus Areas" },
+      { name: "description", content: "Explore MDRF's work in skills acquisition, education support, and small business empowerment for widows, orphans, and vulnerable communities." },
+      { property: "og:title", content: "Our Work | MDRF Focus Areas" },
+      { property: "og:description", content: "Explore MDRF's work in skills acquisition, education support, and small business empowerment for widows, orphans, and vulnerable communities." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

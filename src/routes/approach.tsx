@@ -5,10 +5,10 @@ import { ApproachPage, SiteLayout } from "@/components/site/site";
 export const Route = createFileRoute("/approach")({
   head: () => ({
     meta: [
-      { title: "Our Approach | WAFFOGAD" },
-      { name: "description", content: "See how WAFFOGAD listens, engages through dialogue, builds partnerships, pursues systemic solutions, and promotes sustainable impact." },
-      { property: "og:title", content: "Our Approach | WAFFOGAD" },
-      { property: "og:description", content: "See how WAFFOGAD listens, engages through dialogue, builds partnerships, pursues systemic solutions, and promotes sustainable impact." },
+      { title: "Our Approach | MDRF" },
+      { name: "description", content: "See how MDRF identifies those in need, equips them with skills, keeps children in school, builds self-reliance, and sustains lasting impact." },
+      { property: "og:title", content: "Our Approach | MDRF" },
+      { property: "og:description", content: "See how MDRF identifies those in need, equips them with skills, keeps children in school, builds self-reliance, and sustains lasting impact." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
