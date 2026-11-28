@@ -424,17 +424,56 @@ function PremiumHero() {
       aria-label="MDRF hero"
       style={{ minHeight: "calc(100vh - 72px)" }}
     >
-      {/* ── Two-column grid: LEFT = text, RIGHT = photo ── */}
+      {/* ══ Full-bleed photo — covers the entire hero ══ */}
       <div
-        className="mx-auto grid h-full max-w-[1440px] lg:grid-cols-[1fr_1fr]"
+        className="absolute inset-0 -z-10"
+        style={{ animation: "slideInRight 1.2s 0.1s ease both" }}
+      >
+        <img
+          src="/hero11.jpg"
+          alt="A mother holding her children close — the families MDRF exists to lift out of poverty"
+          width={1920}
+          height={1080}
+          fetchPriority="high"
+          decoding="async"
+          className="h-full w-full object-cover object-[62%_center]"
+        />
+        {/* Wide organic diagonal gradient — dark on left fading naturally into the photo */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: [
+              /* Primary dark zone — text lives here, fully opaque */
+              "linear-gradient(105deg,",
+              "  #0b1824 0%,",
+              "  #0b1824 22%,",
+              "  rgba(11,24,36,0.96) 30%,",
+              "  rgba(11,24,36,0.80) 40%,",
+              "  rgba(11,24,36,0.50) 52%,",
+              "  rgba(11,24,36,0.18) 65%,",
+              "  rgba(11,24,36,0.04) 78%,",
+              "  transparent 90%",
+              ")",
+            ].join(""),
+          }}
+          aria-hidden="true"
+        />
+        {/* Bottom vignette — anchors pillars row */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-40"
+          style={{ background: "linear-gradient(to top, rgba(11,24,36,0.65) 0%, transparent 100%)" }}
+          aria-hidden="true"
+        />
+      </div>
+
+      {/* ══ Content ══ */}
+      <div
+        className="relative z-10 mx-auto flex max-w-[1440px] flex-col justify-between px-6 pb-10 pt-14 sm:px-10 lg:px-14 lg:py-20"
         style={{ minHeight: "calc(100vh - 72px)" }}
       >
-
-        {/* ══ LEFT — messaging ══ */}
-        <div className="relative z-10 flex flex-col justify-between px-6 pb-10 pt-14 sm:px-10 lg:px-14 lg:py-20">
-
-          {/* Top: eyebrow + headline + body + CTAs */}
-          <div className="flex flex-1 flex-col justify-center">
+        {/* Messaging — constrained to left ~48% so photo shows naturally on right */}
+        <div className="flex flex-1 flex-col justify-center">
+          <div className="max-w-[520px]">
 
             {/* Eyebrow */}
             <div
@@ -442,11 +481,11 @@ function PremiumHero() {
               style={{ animation: "fadeSlideUp 0.6s 0.1s ease forwards" }}
             >
               <span
-                className="h-px w-10 bg-primary"
+                className="h-px bg-primary"
                 aria-hidden="true"
-                style={{ animation: "revealLine 0.5s 0.4s ease forwards", width: 0 }}
+                style={{ width: 0, animation: "revealLine 0.5s 0.4s ease forwards" }}
               />
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/50">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/55">
                 Together we can
               </p>
             </div>
@@ -468,7 +507,7 @@ function PremiumHero() {
 
             {/* Subtext */}
             <p
-              className="mt-6 max-w-[400px] text-[15px] leading-[1.8] text-white/60 opacity-0"
+              className="mt-6 max-w-[390px] text-[15px] leading-[1.8] text-white/65 opacity-0"
               style={{ animation: "fadeSlideUp 0.7s 0.35s ease forwards" }}
             >
               We equip widows, orphans, and vulnerable children with the skills,
@@ -481,7 +520,6 @@ function PremiumHero() {
               className="mt-9 flex flex-wrap items-center gap-4 opacity-0"
               style={{ animation: "fadeSlideUp 0.7s 0.48s ease forwards" }}
             >
-              {/* Primary */}
               <Link
                 to="/about"
                 className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[14px] font-semibold text-white shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/35"
@@ -489,13 +527,11 @@ function PremiumHero() {
                 Discover our mission
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
-
-              {/* Secondary — ghost pill */}
               <Link
                 to="/work"
                 className="group inline-flex items-center gap-3 text-[14px] font-semibold text-white/65 transition-all duration-200 hover:text-white"
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-white/20 transition-all duration-200 group-hover:border-white/45 group-hover:bg-white/8">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-white/25 transition-all duration-200 group-hover:border-white/50 group-hover:bg-white/10">
                   <svg viewBox="0 0 24 24" fill="currentColor" className="size-4 translate-x-0.5" aria-hidden="true">
                     <path d="M8 5v14l11-7z" />
                   </svg>
@@ -503,103 +539,22 @@ function PremiumHero() {
                 Watch our story
               </Link>
             </div>
-          </div>
 
-          {/* Bottom: impact pillars + scroll */}
-          <div
-            className="flex flex-wrap items-end justify-between gap-5 border-t border-white/10 pt-8 opacity-0"
-            style={{ animation: "popIn 0.6s 0.7s ease forwards" }}
-          >
-            <div className="flex flex-wrap gap-6">
-              {impactPillars.map((pillar) => (
-                <div key={pillar.label} className="flex items-center gap-2 text-white/55">
-                  <span className="text-primary">{pillar.icon}</span>
-                  <span className="text-[12px] font-semibold tracking-wide">
-                    {pillar.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            {/* Scroll indicator */}
-            <a
-              href="#welcome"
-              aria-label="Scroll to welcome section"
-              className="hidden flex-col items-center gap-1.5 text-white/30 transition-colors hover:text-white/55 sm:flex"
-            >
-              <span className="text-[9px] font-bold uppercase tracking-[0.2em]">Scroll</span>
-              <span className="flex h-7 w-5 items-start justify-center rounded-full border border-white/20 pt-1.5" aria-hidden="true">
-                <span
-                  className="h-1.5 w-1 rounded-full bg-white/40"
-                  style={{ animation: "scrollBounce 1.6s ease-in-out infinite" }}
-                />
-              </span>
-            </a>
           </div>
         </div>
 
-        {/* ══ RIGHT — photo ══ */}
+        {/* Impact pillars — bottom row, no scroll icon */}
         <div
-          className="relative hidden overflow-hidden lg:block"
-          style={{ animation: "slideInRight 1s 0.15s ease both" }}
+          className="flex flex-wrap gap-6 border-t border-white/10 pt-7 opacity-0"
+          style={{ animation: "popIn 0.6s 0.7s ease forwards" }}
         >
-          {/* Photo */}
-          <img
-            src="/hero11.jpg"
-            alt="A mother holding her children close — the families MDRF exists to lift out of poverty"
-            width={1080}
-            height={724}
-            fetchPriority="high"
-            decoding="async"
-            className="h-full w-full object-cover object-[70%_center]"
-          />
-          {/* Subtle left-edge feather so photo blends into dark left panel */}
-          <div
-            className="absolute inset-y-0 left-0 w-24"
-            style={{ background: "linear-gradient(to right, #0b1824 0%, transparent 100%)" }}
-            aria-hidden="true"
-          />
-          {/* Bottom vignette */}
-          <div
-            className="absolute inset-x-0 bottom-0 h-32"
-            style={{ background: "linear-gradient(to top, rgba(11,24,36,0.6) 0%, transparent 100%)" }}
-            aria-hidden="true"
-          />
-
-          {/* CAC badge — floating credential pill */}
-          <div
-            className="absolute bottom-10 right-8 flex items-center gap-2.5 rounded-full bg-white/10 px-4 py-2.5 backdrop-blur-md"
-            style={{ animation: "popIn 0.5s 1.1s ease both" }}
-          >
-            <span className="grid size-7 place-items-center rounded-full bg-primary text-white">
-              <svg viewBox="0 0 24 24" fill="currentColor" className="size-3.5" aria-hidden="true">
-                <path fillRule="evenodd" d="M8.603 3.799A4.49 4.49 0 0112 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 013.498 1.307 4.491 4.491 0 011.307 3.497A4.49 4.49 0 0121.75 12a4.49 4.49 0 01-1.549 3.397 4.491 4.491 0 01-1.307 3.497 4.491 4.491 0 01-3.497 1.307A4.49 4.49 0 0112 21.75a4.49 4.49 0 01-3.397-1.549 4.491 4.491 0 01-3.497-1.307 4.491 4.491 0 01-1.307-3.497A4.49 4.49 0 012.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 011.307-3.497 4.49 4.49 0 013.497-1.307zm7.007 6.387a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clipRule="evenodd" />
-              </svg>
-            </span>
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-wider text-white/90">CAC Registered</p>
-              <p className="text-[9px] text-white/55">CAC/IT/NO.95713 · Est. 2017</p>
+          {impactPillars.map((pillar) => (
+            <div key={pillar.label} className="flex items-center gap-2 text-white/60">
+              <span className="text-primary">{pillar.icon}</span>
+              <span className="text-[12px] font-semibold tracking-wide">{pillar.label}</span>
             </div>
-          </div>
+          ))}
         </div>
-
-      </div>
-
-      {/* ── Mobile background photo (below text on small screens) ── */}
-      <div className="relative mt-0 h-64 overflow-hidden sm:h-80 lg:hidden">
-        <img
-          src="/hero11.jpg"
-          alt="A mother holding her children close — the families MDRF exists to lift out of poverty"
-          width={1080}
-          height={724}
-          loading="lazy"
-          className="h-full w-full object-cover object-[70%_center]"
-        />
-        <div
-          className="absolute inset-0"
-          style={{ background: "linear-gradient(to bottom, #0b1824 0%, transparent 20%, transparent 80%, #0b1824 100%)" }}
-          aria-hidden="true"
-        />
       </div>
 
     </section>
