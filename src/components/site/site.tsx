@@ -714,6 +714,128 @@ function MissionSection() {
   );
 }
 
+// ─── Philosophy section (Section 03 — What Guides Us) ────────────────────────
+const philosophyPrinciples = [
+  {
+    number: "01",
+    title: "Empowerment",
+    description:
+      "Equipping people with practical skills so they can earn a living and provide for themselves.",
+  },
+  {
+    number: "02",
+    title: "Education",
+    description:
+      "Keeping children in school and opening doors to a future beyond poverty.",
+  },
+  {
+    number: "03",
+    title: "Compassion",
+    description:
+      "Reaching the most vulnerable with dignity, respect, and practical support.",
+  },
+  {
+    number: "04",
+    title: "Self-Reliance",
+    description:
+      "Building livelihoods that last long beyond our intervention.",
+  },
+] as const;
+
+function PhilosophySection() {
+  const { ref, inView } = useInView({ threshold: 0.1 });
+
+  return (
+    <section
+      className="bg-white"
+      aria-labelledby="philosophy-heading"
+    >
+      <div
+        ref={ref}
+        className="mx-auto max-w-[1340px] px-6 py-20 sm:px-10 lg:py-28 xl:px-12"
+      >
+
+        {/* ── Header row ── */}
+        <div
+          className="grid gap-8 border-b border-[#e5e7eb] pb-14 lg:grid-cols-[1fr_1.4fr] lg:gap-20"
+          style={inView ? { animation: "revealUp 0.7s 0s ease both" } : { opacity: 0 }}
+        >
+          {/* Left — eyebrow + headline */}
+          <div>
+            <p className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-primary">
+              <span className="h-px w-8 bg-primary" aria-hidden="true" />
+              What guides us
+            </p>
+            <h2
+              id="philosophy-heading"
+              className="mt-5 font-display font-extrabold leading-[1.06] text-[#0b1824]"
+              style={{ fontSize: "clamp(2rem, 3.8vw, 3.4rem)" }}
+            >
+              Four commitments.{" "}
+              <br className="hidden lg:block" />
+              <span style={{ color: "oklch(0.72 0.12 185)" }}>
+                One mission
+              </span>{" "}
+              to end poverty.
+            </h2>
+          </div>
+
+          {/* Right — supporting text */}
+          <div className="flex items-end">
+            <p className="max-w-xl text-[16px] leading-[1.85] text-[#4b5563]">
+              The principles that shape how we serve vulnerable people and
+              build lasting change. Each one is inseparable from the others —
+              together they form a single, coherent commitment to human dignity.
+            </p>
+          </div>
+        </div>
+
+        {/* ── Four principles grid ── */}
+        <div className="mt-0 grid divide-y divide-[#e5e7eb] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4">
+          {philosophyPrinciples.map(({ number, title, description }, i) => (
+            <article
+              key={number}
+              className="group relative py-12 pr-0 sm:border-r sm:border-[#e5e7eb] sm:pr-8 sm:last:border-r-0 lg:py-14 lg:pr-10"
+              style={
+                inView
+                  ? { animation: `revealUp 0.65s ${0.1 + i * 0.1}s ease both` }
+                  : { opacity: 0 }
+              }
+            >
+              {/* Number — oversized, light, turns teal on hover */}
+              <span
+                className="block font-display text-[4.5rem] font-extrabold leading-none tabular-nums text-[#f3f4f6] transition-colors duration-300 group-hover:text-[oklch(0.92_0.045_185)]"
+                aria-hidden="true"
+              >
+                {number}
+              </span>
+
+              {/* Thin accent line — grows on hover */}
+              <div
+                className="mt-5 h-[2px] w-8 origin-left bg-primary transition-all duration-300 group-hover:w-14"
+                aria-hidden="true"
+              />
+
+              {/* Title */}
+              <h3
+                className="mt-5 font-display text-[1.15rem] font-bold uppercase tracking-[0.06em] text-[#0b1824]"
+              >
+                {title}
+              </h3>
+
+              {/* Description */}
+              <p className="mt-3 text-[14.5px] leading-[1.75] text-[#4b5563]">
+                {description}
+              </p>
+            </article>
+          ))}
+        </div>
+
+      </div>
+    </section>
+  );
+}
+
 export function HomePage() {
   return (
     <>
@@ -721,40 +843,7 @@ export function HomePage() {
 
       <MissionSection />
 
-      <section className="bg-surface-warm px-5 py-16 sm:px-8 lg:py-24">
-        <div className="mx-auto max-w-[1260px]">
-          {/* Intro — tighter gap to cards */}
-          <div className="max-w-2xl">
-            <Eyebrow>What guides us</Eyebrow>
-            <h2 className="mt-5 font-display text-3xl font-bold leading-tight text-navy sm:text-4xl lg:text-[46px]">
-              Four commitments.<br className="hidden sm:block" /> One mission to end poverty.
-            </h2>
-            <p className="mt-4 text-base leading-7 text-muted-foreground">
-              The principles that shape how we serve vulnerable people and build lasting change.
-            </p>
-          </div>
-
-          {/* Cards */}
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {commitments.map(({ number, title, description, icon: Icon }) => (
-              <article key={number} className="flex flex-col gap-5 rounded-xl border border-border bg-background p-6 shadow-sm">
-                {/* Icon container */}
-                <div className="flex items-center justify-between">
-                  <span className="grid size-11 place-items-center rounded-lg bg-green-soft text-primary">
-                    <Icon className="size-5" aria-hidden="true" />
-                  </span>
-                  <span className="font-display text-xs font-bold text-primary/60">{number}</span>
-                </div>
-                {/* Text */}
-                <div>
-                  <h3 className="font-display text-lg font-bold text-navy">{title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <PhilosophySection />
 
       <section className="bg-navy px-5 py-20 text-navy-foreground sm:px-8 lg:py-28">
         <div className="mx-auto grid max-w-[1260px] gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-center lg:gap-20">
