@@ -1,12 +1,10 @@
-import { useState, useEffect, useCallback, useRef, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   BookOpen,
   Check,
-  ChevronLeft,
   ChevronRight,
   Compass,
   Handshake,
@@ -64,65 +62,92 @@ function BrandLogo({ footer = false }: { footer?: boolean }) {
 function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
-      <div className="mx-auto grid min-h-[76px] w-full max-w-[1440px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 sm:flex sm:justify-between sm:px-8 lg:px-12">
-        <div className="flex min-w-0 items-center gap-3">
-          <BrandLogo />
-          <span className="hidden min-w-0 max-w-[185px] font-display text-xs font-bold leading-snug text-navy sm:block">
-            {org.fullName}
-          </span>
-        </div>
-        <nav aria-label="Main navigation" className="hidden items-center gap-4 lg:flex xl:gap-6">
+    <header className="sticky top-0 z-50 border-b border-border/60 bg-white/98 backdrop-blur-md">
+      <div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+
+        {/* ── Brand ── */}
+        <Link to="/" aria-label={`${org.name} home`} className="group flex shrink-0 items-center gap-3">
+          <img
+            src={logo.url}
+            alt={`${org.name} logo`}
+            width={120}
+            height={120}
+            className="h-11 w-11 object-contain"
+          />
+          <div className="hidden border-l border-border/60 pl-3 sm:block">
+            <span className="block font-display text-[13px] font-bold leading-tight text-navy">
+              {org.fullName}
+            </span>
+          </div>
+        </Link>
+
+        {/* ── Desktop nav ── */}
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
           {navigation.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className="whitespace-nowrap text-[13px] font-semibold text-foreground/80 transition-colors hover:text-primary"
+              className="relative px-3 py-2 text-[13.5px] font-medium text-foreground/70 transition-colors duration-200 hover:text-navy after:absolute after:bottom-0 after:left-3 after:h-[2px] after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-[calc(100%-1.5rem)]"
+              activeProps={{ className: "text-primary after:w-[calc(100%-1.5rem)]" }}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Link
+            to="/partnerships"
+            className="ml-3 inline-flex items-center gap-1.5 rounded-full bg-navy px-5 py-2.5 text-[13.5px] font-semibold text-white transition-all duration-200 hover:bg-primary hover:shadow-lg hover:shadow-primary/25"
+          >
+            Partner with us <ArrowRight className="size-3.5" aria-hidden="true" />
+          </Link>
+        </nav>
+
+        {/* ── Mobile controls ── */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <Link
+            to="/partnerships"
+            className="hidden rounded-full bg-navy px-4 py-2 text-xs font-semibold text-white transition hover:bg-primary sm:inline-flex"
+          >
+            Partner with us
+          </Link>
+          <button
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            onClick={() => setMenuOpen((o) => !o)}
+            className="grid size-10 place-items-center rounded-full border border-border/60 text-foreground transition hover:bg-muted"
+          >
+            {menuOpen ? <X className="size-4" aria-hidden="true" /> : <Menu className="size-4" aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
+
+      {/* ── Mobile drawer ── */}
+      {menuOpen && (
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile navigation"
+          className="border-t border-border/60 bg-white px-5 pb-5 pt-2 lg:hidden"
+        >
+          {navigation.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center border-b border-border/40 py-3.5 text-sm font-medium text-foreground/80 transition-colors hover:text-primary"
               activeProps={{ className: "text-primary" }}
             >
               {item.label}
             </Link>
           ))}
-          <Button asChild size="sm" className="ml-1 min-h-10 px-4">
-            <Link to="/partnerships">Partner with us <ArrowUpRight aria-hidden="true" /></Link>
-          </Button>
-        </nav>
-        <div className="flex shrink-0 items-center gap-2 lg:hidden">
-          <Button asChild size="sm" className="hidden min-h-10 px-3 sm:inline-flex">
-            <Link to="/partnerships">Partner with us</Link>
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
-            onClick={() => setMenuOpen((open) => !open)}
+          <Link
+            to="/partnerships"
+            onClick={() => setMenuOpen(false)}
+            className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-navy py-3 text-sm font-semibold text-white transition hover:bg-primary"
           >
-            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-          </Button>
-        </div>
-      </div>
-      {menuOpen ? (
-        <nav id="mobile-navigation" aria-label="Mobile navigation" className="border-t border-border bg-background px-5 py-3 lg:hidden">
-          <div className="mx-auto flex max-w-[1440px] flex-col">
-            {navigation.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={() => setMenuOpen(false)}
-                className="border-b border-border py-3 text-sm font-semibold text-foreground"
-                activeProps={{ className: "text-primary" }}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <Button asChild className="mt-4 min-h-11">
-              <Link to="/partnerships" onClick={() => setMenuOpen(false)}>Partner with us <ArrowUpRight aria-hidden="true" /></Link>
-            </Button>
-          </div>
+            Partner with us <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
         </nav>
-      ) : null}
+      )}
     </header>
   );
 }
@@ -363,186 +388,185 @@ function ImageCard({
   );
 }
 
-// ─── Hero slideshow data ──────────────────────────────────────────────────────
-const heroSlides = [
+// ─── Impact pillars ──────────────────────────────────────────────────────────
+const impactPillars = [
   {
-    src: "/hero11.jpg",
-    alt: "A mother holds her children close — families MDRF exists to support",
-    position: "object-center",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.6} stroke="currentColor" className="size-5" aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0" />
+      </svg>
+    ),
+    label: "Community Impact",
   },
   {
-    src: "/hero12.jpg",
-    alt: "A resilient woman in her community — MDRF empowers widows to earn and thrive",
-    position: "object-[60%_center]",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.6} stroke="currentColor" className="size-5" aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0v6m0-6l6.16-3.422A12.083 12.083 0 0121 12.5c0 2.485-1.636 4.585-3.84 5.422M12 20v-6m0 6l-6.16-3.422A12.083 12.083 0 013 12.5c0-2.485 1.636-4.585 3.84-5.422" />
+      </svg>
+    ),
+    label: "Quality Education",
   },
   {
-    src: "/hero13.jpg",
-    alt: "A community member who deserves a path out of poverty — MDRF's mission in every face",
-    position: "object-[60%_center]",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.6} stroke="currentColor" className="size-5" aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+      </svg>
+    ),
+    label: "A Hopeful Future",
   },
 ] as const;
 
-const SLIDE_INTERVAL = 5000; // ms
-
-function HeroSlideshow() {
-  const [current, setCurrent] = useState(0);
-  const [prev, setPrev] = useState<number | null>(null);
-  const [animating, setAnimating] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  const goTo = useCallback((index: number) => {
-    if (animating) return;
-    setAnimating(true);
-    setPrev(current);
-    setCurrent(index);
-    setTimeout(() => {
-      setPrev(null);
-      setAnimating(false);
-    }, 900);
-  }, [animating, current]);
-
-  const next = useCallback(() => {
-    goTo((current + 1) % heroSlides.length);
-  }, [current, goTo]);
-
-  const previous = useCallback(() => {
-    goTo((current - 1 + heroSlides.length) % heroSlides.length);
-  }, [current, goTo]);
-
-  // Auto-advance
-  useEffect(() => {
-    timerRef.current = setInterval(next, SLIDE_INTERVAL);
-    return () => { if (timerRef.current) clearInterval(timerRef.current); };
-  }, [next]);
-
-  // Pause on hover
-  const pause = () => { if (timerRef.current) clearInterval(timerRef.current); };
-  const resume = () => { timerRef.current = setInterval(next, SLIDE_INTERVAL); };
-
+// ─── Premium editorial hero ───────────────────────────────────────────────────
+function PremiumHero() {
   return (
     <section
-      className="site-hero relative isolate flex min-h-[88vh] items-center overflow-hidden bg-black text-white"
-      onMouseEnter={pause}
-      onMouseLeave={resume}
-      aria-roledescription="carousel"
-      aria-label="MDRF hero slideshow"
+      className="relative isolate min-h-[92vh] overflow-hidden bg-[#0d1b2a]"
+      aria-label="MDRF hero"
     >
-      {/* ── Slide images ── */}
-      {heroSlides.map((slide, i) => {
-        const isActive = i === current;
-        const isPrev  = i === prev;
-        return (
-          <div
-            key={slide.src}
-            aria-hidden={!isActive}
-            className={[
-              "absolute inset-0 -z-20 transition-opacity duration-[900ms] ease-in-out",
-              isActive ? "opacity-100" : isPrev ? "opacity-0" : "opacity-0",
-            ].join(" ")}
-          >
-            <img
-              src={slide.src}
-              alt={slide.alt}
-              width={1920}
-              height={1080}
-              fetchPriority={i === 0 ? "high" : undefined}
-              loading={i === 0 ? "eager" : "lazy"}
-              className={[
-                "h-full w-full object-cover",
-                slide.position,
-                /* Ken Burns zoom — active slide slowly scales up */
-                isActive
-                  ? "scale-[1.06] transition-transform duration-[6000ms] ease-linear"
-                  : "scale-100 transition-transform duration-[900ms]",
-              ].join(" ")}
-            />
-          </div>
-        );
-      })}
+      {/* ── Full-bleed background photo ── */}
+      <div className="absolute inset-0 -z-10">
+        <img
+          src="/hero12.jpg"
+          alt="A resilient woman in her community — the people MDRF exists to serve"
+          width={1920}
+          height={1080}
+          fetchPriority="high"
+          decoding="async"
+          className="h-full w-full object-cover object-[62%_center]"
+          style={{ animation: "kenBurns 12s ease-out forwards" }}
+        />
+        {/* Deep gradient left → transparent right, preserving photo on right */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(100deg, #0d1b2a 0%, #0d1b2a 28%, rgba(13,27,42,0.82) 42%, rgba(13,27,42,0.35) 62%, rgba(13,27,42,0.08) 78%, transparent 100%)",
+          }}
+          aria-hidden="true"
+        />
+        {/* Bottom vignette — anchors pillars */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-48"
+          style={{ background: "linear-gradient(to top, rgba(13,27,42,0.75) 0%, transparent 100%)" }}
+          aria-hidden="true"
+        />
+      </div>
 
-      {/* ── Gradient overlay — dark left for text legibility ── */}
-      <div
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/40 to-black/10"
-        aria-hidden="true"
-      />
-      {/* Extra bottom vignette for dots contrast */}
-      <div
-        className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-black/60 to-transparent"
-        aria-hidden="true"
-      />
+      {/* ── Content grid ── */}
+      <div className="relative z-10 mx-auto flex h-full min-h-[92vh] max-w-[1440px] flex-col justify-between px-5 pb-10 pt-14 sm:px-8 lg:px-12">
 
-      {/* ── Hero copy (static — only background changes) ── */}
-      <div className="mx-auto w-full max-w-[1440px] px-6 py-24 sm:px-10 lg:px-16">
-        <div className="max-w-[520px]">
-          <p className="animate-[fadeSlideUp_0.6s_ease_forwards] text-xs font-bold uppercase tracking-[0.2em] text-white/60 opacity-0">
-            {heroCopy.eyebrow}
-          </p>
-          <h1 className="mt-4 animate-[fadeSlideUp_0.7s_0.12s_ease_forwards] font-display text-5xl font-extrabold leading-[1.1] opacity-0 sm:text-6xl lg:text-[68px]">
-            {heroCopy.headline[0]}<br />
-            <span className="text-primary">{heroCopy.headline[1]}</span>
-          </h1>
-          <p className="mt-5 animate-[fadeSlideUp_0.7s_0.24s_ease_forwards] max-w-sm text-[15px] leading-7 text-white/70 opacity-0">
-            {heroCopy.subtext}
-          </p>
-          <div className="mt-8 animate-[fadeSlideUp_0.7s_0.36s_ease_forwards] flex flex-wrap gap-3 opacity-0">
-            <Button asChild className="min-h-11 gap-2 px-6 text-sm font-semibold">
-              <Link to={heroCopy.primaryCta.to}>{heroCopy.primaryCta.label} <ArrowRight className="size-4" aria-hidden="true" /></Link>
-            </Button>
-            <Button asChild variant="outline" className="min-h-11 border-white/30 bg-transparent px-6 text-sm font-semibold text-white hover:bg-white/10 hover:text-white">
-              <Link to={heroCopy.secondaryCta.to}>{heroCopy.secondaryCta.label} <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
-            </Button>
+        {/* Top messaging area */}
+        <div className="flex flex-1 items-center">
+          <div className="max-w-[560px]">
+
+            {/* Eyebrow */}
+            <div
+              className="flex items-center gap-3 opacity-0"
+              style={{ animation: "fadeSlideUp 0.6s 0.1s ease forwards" }}
+            >
+              <span
+                className="h-px bg-primary"
+                style={{ width: "0", animation: "revealLine 0.5s 0.4s ease forwards" }}
+                aria-hidden="true"
+              />
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/55">
+                Together we can
+              </p>
+            </div>
+
+            {/* Headline */}
+            <h1
+              className="mt-5 font-display font-extrabold leading-[1.04] text-white opacity-0"
+              style={{
+                fontSize: "clamp(3rem, 6.5vw, 5.5rem)",
+                animation: "fadeSlideUp 0.75s 0.2s ease forwards",
+              }}
+            >
+              <span className="block">Empower.</span>
+              <span className="block">Educate.</span>
+              <span className="block" style={{ color: "oklch(0.72 0.12 185)" }}>
+                End Poverty.
+              </span>
+            </h1>
+
+            {/* Subtext */}
+            <p
+              className="mt-6 max-w-[400px] text-[15px] leading-[1.75] text-white/65 opacity-0"
+              style={{ animation: "fadeSlideUp 0.7s 0.35s ease forwards" }}
+            >
+              We equip widows, orphans, and vulnerable children with the skills,
+              education, and support they need to earn a living, stay in school,
+              and build a future beyond poverty.
+            </p>
+
+            {/* CTAs */}
+            <div
+              className="mt-9 flex flex-wrap items-center gap-4 opacity-0"
+              style={{ animation: "fadeSlideUp 0.7s 0.48s ease forwards" }}
+            >
+              {/* Primary */}
+              <Link
+                to="/about"
+                className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[14px] font-semibold text-white shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/35"
+              >
+                Discover our mission
+                <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+
+              {/* Secondary */}
+              <Link
+                to="/work"
+                className="group inline-flex items-center gap-3 text-[14px] font-semibold text-white/75 transition-all duration-200 hover:text-white"
+              >
+                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-white/25 transition-all duration-200 group-hover:border-white/50 group-hover:bg-white/10">
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="size-4 translate-x-0.5" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+                Watch our story
+              </Link>
+            </div>
+
           </div>
         </div>
+
+        {/* ── Bottom row: pillars + scroll hint ── */}
+        <div
+          className="flex flex-wrap items-end justify-between gap-6 opacity-0"
+          style={{ animation: "popIn 0.6s 0.7s ease forwards" }}
+        >
+          {/* Impact pillars */}
+          <div className="flex flex-wrap gap-6 sm:gap-10">
+            {impactPillars.map((pillar) => (
+              <div key={pillar.label} className="flex items-center gap-2.5 text-white/70">
+                <span className="text-primary">{pillar.icon}</span>
+                <span className="text-[12px] font-semibold leading-tight tracking-wide">
+                  {pillar.label}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* Scroll indicator */}
+          <a
+            href="#welcome"
+            aria-label="Scroll to welcome section"
+            className="hidden flex-col items-center gap-1.5 text-white/35 transition-colors hover:text-white/60 sm:flex"
+          >
+            <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">Scroll</span>
+            <span
+              className="flex h-7 w-5 items-start justify-center rounded-full border border-white/25 pt-1.5"
+              aria-hidden="true"
+            >
+              <span
+                className="h-1.5 w-1 rounded-full bg-white/50"
+                style={{ animation: "scrollBounce 1.6s ease-in-out infinite" }}
+              />
+            </span>
+          </a>
+        </div>
+
       </div>
-
-      {/* ── Prev / Next arrow buttons ── */}
-      <button
-        onClick={previous}
-        aria-label="Previous slide"
-        className="absolute left-4 top-1/2 z-20 -translate-y-1/2 grid size-10 place-items-center rounded-full border border-white/20 bg-black/30 text-white backdrop-blur-sm transition hover:bg-black/60 sm:left-6 sm:size-12"
-      >
-        <ChevronLeft className="size-5" aria-hidden="true" />
-      </button>
-      <button
-        onClick={next}
-        aria-label="Next slide"
-        className="absolute right-4 top-1/2 z-20 -translate-y-1/2 grid size-10 place-items-center rounded-full border border-white/20 bg-black/30 text-white backdrop-blur-sm transition hover:bg-black/60 sm:right-6 sm:size-12"
-      >
-        <ChevronRight className="size-5" aria-hidden="true" />
-      </button>
-
-      {/* ── Dot indicators ── */}
-      <div
-        role="tablist"
-        aria-label="Slide indicators"
-        className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2"
-      >
-        {heroSlides.map((_, i) => (
-          <button
-            key={i}
-            role="tab"
-            aria-selected={i === current}
-            aria-label={`Go to slide ${i + 1}`}
-            onClick={() => goTo(i)}
-            className={[
-              "rounded-full transition-all duration-300",
-              i === current
-                ? "h-2.5 w-8 bg-primary"
-                : "h-2.5 w-2.5 bg-white/40 hover:bg-white/70",
-            ].join(" ")}
-          />
-        ))}
-      </div>
-
-      {/* ── Slide counter (top-right) ── */}
-      <div className="absolute right-6 top-6 z-20 hidden rounded-full bg-black/30 px-3 py-1 text-xs font-bold tabular-nums text-white/60 backdrop-blur-sm sm:block" aria-hidden="true">
-        {String(current + 1).padStart(2, "0")} / {String(heroSlides.length).padStart(2, "0")}
-      </div>
-
-      {/* ── Scroll hint ── */}
-      <a href="#welcome" aria-label="Scroll to welcome section" className="absolute bottom-6 right-8 hidden animate-[fadeSlideUp_0.7s_0.5s_ease_forwards] items-center gap-2 text-xs font-semibold text-white/40 opacity-0 sm:flex">
-        Scroll <ArrowDown className="size-4 animate-bounce" aria-hidden="true" />
-      </a>
     </section>
   );
 }
@@ -550,7 +574,7 @@ function HeroSlideshow() {
 export function HomePage() {
   return (
     <>
-      <HeroSlideshow />
+      <PremiumHero />
 
       <section id="welcome" className="px-5 py-16 sm:px-8 lg:py-20">
         <div className="mx-auto max-w-[1260px]">
