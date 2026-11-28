@@ -545,13 +545,13 @@ function PremiumHero() {
         >
           {/* Photo */}
           <img
-            src="/New hero.jpg"
-            alt="MDRF team with children and community members at a foundation event"
+            src="/hero11.jpg"
+            alt="A mother holding her children close — the families MDRF exists to lift out of poverty"
             width={1080}
             height={724}
             fetchPriority="high"
             decoding="async"
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover object-[70%_center]"
           />
           {/* Subtle left-edge feather so photo blends into dark left panel */}
           <div
@@ -588,12 +588,12 @@ function PremiumHero() {
       {/* ── Mobile background photo (below text on small screens) ── */}
       <div className="relative mt-0 h-64 overflow-hidden sm:h-80 lg:hidden">
         <img
-          src="/New hero.jpg"
-          alt="MDRF team with children and community members at a foundation event"
+          src="/hero11.jpg"
+          alt="A mother holding her children close — the families MDRF exists to lift out of poverty"
           width={1080}
           height={724}
           loading="lazy"
-          className="h-full w-full object-cover object-center"
+          className="h-full w-full object-cover object-[70%_center]"
         />
         <div
           className="absolute inset-0"
@@ -817,7 +817,7 @@ export function HomePage() {
                 src="/HHH (2).JPG"
                 alt="MDRF founder speaking at a women's empowerment event"
                 width={1920} height={1280} loading="lazy"
-                className="h-full w-full object-cover object-center"
+                className="h-full w-full object-cover object-[70%_center]"
                 style={{ minHeight: "320px" }}
               />
             </div>
