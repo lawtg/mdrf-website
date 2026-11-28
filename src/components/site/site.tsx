@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useState, useEffect, useRef, type FormEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -388,7 +388,24 @@ function ImageCard({
   );
 }
 
-// ─── Impact pillars ──────────────────────────────────────────────────────────
+// ─── Scroll-reveal hook ───────────────────────────────────────────────────────
+function useInView(options?: IntersectionObserverInit) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      if (entry?.isIntersecting) { setInView(true); obs.disconnect(); }
+    }, { threshold: 0.12, ...options });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+  return { ref, inView };
+}
+
+// ─── Impact pillars ───────────────────────────────────────────────────────────
 const impactPillars = [
   {
     icon: (
@@ -561,53 +578,148 @@ function PremiumHero() {
   );
 }
 
+// ─── Mission section (Section 02) ────────────────────────────────────────────
+const missionCommitments = [
+  {
+    number: "01",
+    text: "Skills acquisition for widows and vulnerable women.",
+  },
+  {
+    number: "02",
+    text: "Education support for orphans and less privileged children.",
+  },
+  {
+    number: "03",
+    text: "Entrepreneurship that leads to lasting self-reliance.",
+  },
+] as const;
+
+function MissionSection() {
+  const { ref: topRef, inView: topIn } = useInView();
+  const { ref: photoRef, inView: photoIn } = useInView({ threshold: 0.08 });
+
+  const reveal = (delay: number) =>
+    topIn
+      ? { animation: `revealUp 0.75s ${delay}s ease both` }
+      : { opacity: 0 };
+
+  return (
+    <section
+      id="welcome"
+      className="overflow-hidden bg-[#faf9f7]"
+      aria-labelledby="mission-heading"
+    >
+      {/* ── Top: two-column editorial layout ── */}
+      <div
+        ref={topRef}
+        className="mx-auto grid max-w-[1340px] gap-16 px-6 py-20 sm:px-10 lg:grid-cols-[1fr_1.08fr] lg:gap-24 lg:py-28 xl:px-12"
+      >
+
+        {/* LEFT — oversized headline */}
+        <div className="flex flex-col justify-center" style={reveal(0)}>
+          <p className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-primary">
+            <span className="h-px w-8 bg-primary" aria-hidden="true" />
+            Our mission
+          </p>
+
+          <h2
+            id="mission-heading"
+            className="mt-6 font-display font-extrabold leading-[1.04] text-[#0b1824]"
+            style={{ fontSize: "clamp(2.4rem, 4.8vw, 4.2rem)" }}
+          >
+            Every Person{" "}
+            <br className="hidden sm:block" />
+            Deserves{" "}
+            <br className="hidden sm:block" />
+            <span style={{ color: "oklch(0.72 0.12 185)" }}>
+              A Way Out Of Poverty
+            </span>
+          </h2>
+
+          {/* Thin accent rule under headline */}
+          <div
+            className="mt-8 h-px w-16 bg-primary"
+            aria-hidden="true"
+          />
+        </div>
+
+        {/* RIGHT — description + numbered commitments */}
+        <div className="flex flex-col justify-center" style={reveal(0.12)}>
+
+          <p className="text-[16px] leading-[1.85] text-[#374151]">
+            MDRF exists to break the cycle of poverty by empowering those society
+            often overlooks — widows, orphans, and less privileged children.
+            Through skills acquisition, entrepreneurship training, and education
+            support, we help vulnerable people learn, earn, and build
+            self-sustained lives.
+          </p>
+
+          {/* Numbered commitment rows */}
+          <ul className="mt-10 divide-y divide-[#e5e7eb]" role="list">
+            {missionCommitments.map(({ number, text }, i) => (
+              <li
+                key={number}
+                className="group flex items-start gap-6 py-5 transition-colors duration-200 hover:bg-[#f0fdf9] -mx-4 px-4"
+                style={
+                  topIn
+                    ? { animation: `revealUp 0.6s ${0.22 + i * 0.1}s ease both` }
+                    : { opacity: 0 }
+                }
+              >
+                {/* Large number */}
+                <span
+                  className="shrink-0 font-display text-[2rem] font-extrabold leading-none tabular-nums text-[#e5e7eb] transition-colors duration-200 group-hover:text-primary"
+                  aria-hidden="true"
+                >
+                  {number}
+                </span>
+                <p className="pt-1.5 text-[15px] font-medium leading-snug text-[#1f2937] group-hover:text-[#0b1824]">
+                  {text}
+                </p>
+              </li>
+            ))}
+          </ul>
+
+        </div>
+      </div>
+
+      {/* ── Bottom: full-width community photo ── */}
+      <div
+        ref={photoRef}
+        className="relative overflow-hidden"
+        style={
+          photoIn
+            ? { animation: "revealUp 0.9s 0.05s ease both" }
+            : { opacity: 0 }
+        }
+      >
+        <img
+          src="/women.jpg"
+          alt="MDRF team on a community empowerment visit with women in Niger State"
+          width={1920}
+          height={800}
+          loading="lazy"
+          className="w-full object-cover object-center"
+          style={{ maxHeight: "520px" }}
+        />
+        {/* Thin top scrim so photo flows from the off-white section */}
+        <div
+          className="absolute inset-x-0 top-0 h-16"
+          style={{ background: "linear-gradient(to bottom, #faf9f7, transparent)" }}
+          aria-hidden="true"
+        />
+      </div>
+
+    </section>
+  );
+}
+
 export function HomePage() {
   return (
     <>
       <PremiumHero />
 
-      <section id="welcome" className="px-5 py-16 sm:px-8 lg:py-20">
-        <div className="mx-auto max-w-[1260px]">
-          <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-
-            {/* Left — image */}
-            <div className="relative overflow-hidden rounded-2xl">
-              <img
-                src="/About.jpg"
-                alt={`MDRF founder and team member at an organisational event`}
-                width={1920}
-                height={1280}
-                loading="lazy"
-                className="aspect-[4/3] w-full object-cover"
-              />
-            </div>
-
-            {/* Right — mission copy + stats */}
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">{aboutSection.eyebrow}</p>
-              <h2 className="mt-4 font-display text-3xl font-extrabold leading-tight text-navy sm:text-4xl lg:text-[42px]">
-                {aboutSection.headline[0]}<br className="hidden sm:block" />{aboutSection.headline[1]}
-              </h2>
-              <p className="mt-4 text-[15px] leading-7 text-muted-foreground">
-                {aboutSection.body}
-              </p>
-
-              {/* Bullet points */}
-              <ul className="mt-5 space-y-2">
-                {aboutSection.bullets.map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-[14px] font-medium text-foreground">
-                    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-primary text-white">
-                      <Check className="size-3" aria-hidden="true" />
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-          </div>
-        </div>
-      </section>
+      <MissionSection />
 
       <section className="bg-surface-warm px-5 py-16 sm:px-8 lg:py-24">
         <div className="mx-auto max-w-[1260px]">
