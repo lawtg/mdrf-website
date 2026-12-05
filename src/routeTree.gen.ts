@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ApproachRouteImport } from './routes/approach'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as PartnershipsRouteImport } from './routes/partnerships'
 import { Route as WorkRouteImport } from './routes/work'
@@ -36,6 +37,11 @@ const ApproachRoute = ApproachRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewsRoute = NewsRouteImport.update({
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/approach': typeof ApproachRoute
   '/contact': typeof ContactRoute
+  '/gallery': typeof GalleryRoute
   '/news': typeof NewsRouteWithChildren
   '/partnerships': typeof PartnershipsRoute
   '/work': typeof WorkRoute
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/approach': typeof ApproachRoute
   '/contact': typeof ContactRoute
+  '/gallery': typeof GalleryRoute
   '/news': typeof NewsRouteWithChildren
   '/partnerships': typeof PartnershipsRoute
   '/work': typeof WorkRoute
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/approach': typeof ApproachRoute
   '/contact': typeof ContactRoute
+  '/gallery': typeof GalleryRoute
   '/news': typeof NewsRouteWithChildren
   '/partnerships': typeof PartnershipsRoute
   '/work': typeof WorkRoute
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/approach'
     | '/contact'
+    | '/gallery'
     | '/news'
     | '/partnerships'
     | '/work'
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/approach'
     | '/contact'
+    | '/gallery'
     | '/news'
     | '/partnerships'
     | '/work'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/approach'
     | '/contact'
+    | '/gallery'
     | '/news'
     | '/partnerships'
     | '/work'
@@ -128,6 +140,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ApproachRoute: typeof ApproachRoute
   ContactRoute: typeof ContactRoute
+  GalleryRoute: typeof GalleryRoute
   NewsRoute: typeof NewsRouteWithChildren
   PartnershipsRoute: typeof PartnershipsRoute
   WorkRoute: typeof WorkRoute
@@ -161,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/news': {
@@ -209,6 +229,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ApproachRoute: ApproachRoute,
   ContactRoute: ContactRoute,
+  GalleryRoute: GalleryRoute,
   NewsRoute: NewsRouteWithChildren,
   PartnershipsRoute: PartnershipsRoute,
   WorkRoute: WorkRoute,

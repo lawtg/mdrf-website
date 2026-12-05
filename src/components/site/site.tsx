@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   BookOpen,
   Check,
+  ChevronLeft,
   ChevronRight,
   Compass,
   Handshake,
@@ -1098,6 +1099,354 @@ export function AboutPage() {
   );
 }
 
+// ─── Project Showcase ────────────────────────────────────────────────────────
+
+const showcaseProjects = [
+  {
+    tag: "Education",
+    title: "Exercise Books Distribution",
+    location: "Angwa Rimi Primary School, Kwamba, Suleja — Niger State",
+    year: "2023",
+    description:
+      "MDRF volunteers distributed free exercise books and writing materials to hundreds of less privileged pupils, ensuring children stay in school with the basic tools they need to learn.",
+    lead: "/MDRF/IMG-20231021-WA0049.jpg",
+    photos: [
+      { src: "/MDRF/IMG-20231021-WA0014.jpg", alt: "Pupils receiving exercise books" },
+      { src: "/MDRF/IMG-20231021-WA0016.jpg", alt: "MDRF team distributing materials" },
+      { src: "/MDRF/IMG-20231021-WA0026.jpg", alt: "Children with their new books" },
+      { src: "/MDRF/IMG-20231021-WA0028.jpg", alt: "School distribution event" },
+      { src: "/MDRF/IMG-20231021-WA0036.jpg", alt: "More pupils receiving materials" },
+      { src: "/MDRF/IMG-20231021-WA0050.jpg", alt: "Group of pupils with books" },
+      { src: "/MDRF/IMG-20231021-WA0052.jpg", alt: "Individual book presentation" },
+      { src: "/MDRF/IMG-20231021-WA0054.jpg", alt: "Child receiving books from MDRF" },
+      { src: "/MDRF/IMG-20231021-WA0062.jpg", alt: "Pupils lined up for distribution" },
+      { src: "/MDRF/IMG-20231021-WA0074.jpg", alt: "End of distribution group photo" },
+    ],
+  },
+  {
+    tag: "Health",
+    title: "Free Community Health Outreach",
+    location: "Kwamba, Suleja — Niger State",
+    year: "2023",
+    description:
+      "MDRF provided free blood pressure screening, basic medical consultations, and health supplies to community members who ordinarily cannot afford healthcare.",
+    lead: "/MDRF/IMG-20230518-WA0045.jpg",
+    photos: [
+      { src: "/MDRF/IMG-20230525-WA0055.jpg", alt: "Blood pressure screening for a community member" },
+      { src: "/MDRF/IMG-20230601-WA0047.jpg", alt: "Large turnout at MDRF health outreach" },
+      { src: "/MDRF/IMG-20230601-WA0048.jpg", alt: "Medical team attending to patients" },
+      { src: "/MDRF/IMG-20230601-WA0053.jpg", alt: "Health check in the community" },
+      { src: "/MDRF/IMG-20230601-WA0054.jpg", alt: "MDRF health outreach team" },
+    ],
+  },
+  {
+    tag: "Relief",
+    title: "Food & Relief Distribution",
+    location: "Karu — Nasarawa State",
+    year: "2024",
+    description:
+      "MDRF distributed food items including spaghetti, drinks, and essential supplies alongside the MDRF banner, reaching families in need across the community.",
+    lead: "/MDRF/IMG-20240810-WA0040.jpg",
+    photos: [
+      { src: "/MDRF/IMG-20240810-WA0015.jpg", alt: "Relief items being prepared for distribution" },
+      { src: "/MDRF/IMG-20240810-WA0043.jpg", alt: "Community members receiving relief" },
+      { src: "/MDRF/IMG-20240810-WA0052.jpg", alt: "MDRF team at distribution point" },
+      { src: "/MDRF/IMG-20240810-WA0054.jpg", alt: "Food items stacked for distribution" },
+      { src: "/MDRF/IMG-20240809-WA0010.jpg", alt: "Beneficiaries at the outreach" },
+    ],
+  },
+  {
+    tag: "Empowerment",
+    title: "Women Empowerment Programme",
+    location: "Suleja — Niger State",
+    year: "2023",
+    description:
+      "A major women's empowerment event brought together widows and vulnerable women for training, presentations and support — equipping them with knowledge and tools to earn a living.",
+    lead: "/MDRF/IMG-20231107-WA0052.jpg",
+    photos: [
+      { src: "/MDRF/IMG-20231107-WA0049.jpg", alt: "Women gathered at empowerment event" },
+      { src: "/MDRF/IMG-20231107-WA0050.jpg", alt: "MDRF team at the programme" },
+      { src: "/MDRF/IMG-20231107-WA0051.jpg", alt: "Session in progress" },
+      { src: "/MDRF/IMG-20231107-WA0053.jpg", alt: "Participants at the event" },
+      { src: "/MDRF/IMG-20231107-WA0054.jpg", alt: "MDRF team with participants" },
+      { src: "/MDRF/IMG-20231107-WA0055.jpg", alt: "Women engaged in the programme" },
+    ],
+  },
+  {
+    tag: "Events",
+    title: "Foundation Awards & Recognition",
+    location: "Abuja — FCT",
+    year: "2023",
+    description:
+      "MDRF was formally recognised for its outstanding contributions to community development and poverty alleviation at a foundation awards ceremony.",
+    lead: "/MDRF/HHH (4).JPG",
+    photos: [
+      { src: "/MDRF/HHH (2).JPG", alt: "MDRF founder speaking at the awards event" },
+      { src: "/MDRF/HHH (5).JPG", alt: "MDRF team and partners at the event" },
+      { src: "/MDRF/HHH (6).JPG", alt: "MDRF leadership and dignitaries" },
+      { src: "/MDRF/IMG-20231022-WA0002.jpg", alt: "Award presentation ceremony" },
+      { src: "/MDRF/IMG-20231022-WA0004.jpg", alt: "Group photo at the awards" },
+    ],
+  },
+  {
+    tag: "Education",
+    title: "Tuition & School Fees Support",
+    location: "Niger State & Nasarawa State",
+    year: "2019–2022",
+    description:
+      "MDRF directly paid tuition and WAEC exam fees for less privileged children, ensuring they could sit their exams and complete their education without financial barriers.",
+    lead: "/MDRF/IMG-20190417-WA0010.jpg",
+    photos: [
+      { src: "/MDRF/IMG-20220122-WA0020.jpg", alt: "MDRF team supporting a student" },
+      { src: "/MDRF/MRS JUMAI PIC 1.jpg", alt: "MDRF founder presenting support to a beneficiary" },
+      { src: "/MDRF/IMG-20231017-WA0019.jpg", alt: "Student receiving tuition support" },
+      { src: "/MDRF/IMG-20231017-WA0020.jpg", alt: "MDRF education support visit" },
+    ],
+  },
+] as const;
+
+type ShowcaseProject = typeof showcaseProjects[number];
+
+function ProjectCard({
+  project,
+  featured = false,
+  onPhotoClick,
+}: {
+  project: ShowcaseProject;
+  featured?: boolean;
+  onPhotoClick: (src: string, alt: string) => void;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const visiblePhotos = expanded ? project.photos : project.photos.slice(0, 4);
+
+  return (
+    <article
+      className={[
+        "group overflow-hidden bg-white",
+        featured ? "lg:grid lg:grid-cols-[1.1fr_0.9fr]" : "",
+      ].join(" ")}
+    >
+      {/* Lead photo */}
+      <div
+        className="relative cursor-pointer overflow-hidden"
+        style={{ minHeight: featured ? "420px" : "240px" }}
+        onClick={() => onPhotoClick(project.lead, project.title)}
+      >
+        <img
+          src={project.lead}
+          alt={project.title}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          style={{ minHeight: "inherit" }}
+        />
+        {/* Category + year badge */}
+        <div className="absolute left-4 top-4 flex items-center gap-2">
+          <span className="rounded-full bg-primary px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+            {project.tag}
+          </span>
+          <span className="rounded-full bg-black/40 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
+            {project.year}
+          </span>
+        </div>
+        {/* Photo count pill */}
+        <div className="absolute bottom-4 right-4 flex items-center gap-1.5 rounded-full bg-black/50 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="size-3.5" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="M21 15l-5-5L5 21" />
+          </svg>
+          {project.photos.length + 1} photos
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className={["flex flex-col justify-between p-6", featured ? "lg:p-10" : ""].join(" ")}>
+        <div>
+          {/* Location */}
+          <div className="flex items-start gap-2 text-primary">
+            <MapPin className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+            <p className="text-[12px] font-semibold leading-snug">{project.location}</p>
+          </div>
+
+          {/* Title */}
+          <h3
+            className={[
+              "mt-3 font-display font-bold leading-tight text-[#0b1824]",
+              featured ? "text-2xl sm:text-3xl" : "text-lg",
+            ].join(" ")}
+          >
+            {project.title}
+          </h3>
+
+          {/* Description */}
+          <p className="mt-3 text-[14px] leading-[1.75] text-[#4b5563]">
+            {project.description}
+          </p>
+
+          {/* Photo strip */}
+          {project.photos.length > 0 && (
+            <div className="mt-5">
+              <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#9ca3af]">
+                Project photos
+              </p>
+              <div className="grid grid-cols-4 gap-1.5">
+                {visiblePhotos.map((photo) => (
+                  <button
+                    key={photo.src}
+                    onClick={() => onPhotoClick(photo.src, photo.alt)}
+                    className="group/thumb relative aspect-square overflow-hidden rounded bg-[#f3f4f6]"
+                    aria-label={`View: ${photo.alt}`}
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover/thumb:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-black/0 transition-colors duration-200 group-hover/thumb:bg-black/20" />
+                  </button>
+                ))}
+              </div>
+              {project.photos.length > 4 && (
+                <button
+                  onClick={() => setExpanded((e) => !e)}
+                  className="mt-2 text-[12px] font-semibold text-primary transition-colors hover:text-primary/80"
+                >
+                  {expanded
+                    ? "Show fewer photos"
+                    : `+ ${project.photos.length - 4} more photos`}
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function ProjectShowcase() {
+  const { ref, inView } = useInView({ threshold: 0.05 });
+  const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
+
+  const openLightbox = (src: string, alt: string) => setLightbox({ src, alt });
+
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightbox(null);
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, []);
+
+  const featured = showcaseProjects[0]!;
+  const rest = showcaseProjects.slice(1);
+
+  return (
+    <>
+      <section
+        ref={ref}
+        className="bg-[#faf9f7]"
+        aria-labelledby="showcase-heading"
+      >
+        <div className="mx-auto max-w-[1340px] px-6 py-20 sm:px-10 lg:py-28 xl:px-12">
+
+          {/* Header */}
+          <div
+            className="grid gap-8 border-b border-[#e5e7eb] pb-14 lg:grid-cols-[1fr_1.3fr] lg:gap-20"
+            style={inView ? { animation: "revealUp 0.7s ease both" } : { opacity: 0 }}
+          >
+            <div>
+              <p className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-primary">
+                <span className="h-px w-8 bg-primary" aria-hidden="true" />
+                Where we have made a difference
+              </p>
+              <h2
+                id="showcase-heading"
+                className="mt-5 font-display font-extrabold leading-[1.04] text-[#0b1824]"
+                style={{ fontSize: "clamp(2rem, 3.6vw, 3.2rem)" }}
+              >
+                Our past projects,<br className="hidden sm:block" />
+                <span style={{ color: "oklch(0.72 0.12 185)" }}>told through photos.</span>
+              </h2>
+            </div>
+            <div className="flex items-end">
+              <p className="text-[16px] leading-[1.85] text-[#4b5563]">
+                Every project represents lives touched. From distributing exercise books in primary schools
+                to free health outreach, food relief, and women's empowerment — here is the photographic
+                evidence of MDRF's work across Niger State, Nasarawa State, and the FCT.
+              </p>
+            </div>
+          </div>
+
+          {/* Featured project — full width */}
+          <div
+            className="mt-10 overflow-hidden border border-[#e5e7eb]"
+            style={inView ? { animation: "revealUp 0.7s 0.1s ease both" } : { opacity: 0 }}
+          >
+            <ProjectCard
+              project={featured}
+              featured
+              onPhotoClick={openLightbox}
+            />
+          </div>
+
+          {/* Rest — 2-col grid on md, 3-col on lg */}
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {rest.map((project, i) => (
+              <div
+                key={project.title}
+                className="overflow-hidden border border-[#e5e7eb]"
+                style={
+                  inView
+                    ? { animation: `revealUp 0.6s ${0.15 + i * 0.08}s ease both` }
+                    : { opacity: 0 }
+                }
+              >
+                <ProjectCard
+                  project={project}
+                  onPhotoClick={openLightbox}
+                />
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* Lightbox */}
+      {lightbox && (
+        <div
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-black/92 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Photo lightbox"
+          onClick={() => setLightbox(null)}
+        >
+          <div
+            className="relative max-h-[90vh] max-w-4xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={lightbox.src}
+              alt={lightbox.alt}
+              className="max-h-[85vh] max-w-full object-contain"
+            />
+            <p className="mt-3 text-center text-sm text-white/55">{lightbox.alt}</p>
+            <button
+              onClick={() => setLightbox(null)}
+              aria-label="Close photo"
+              className="absolute -right-3 -top-3 grid size-9 place-items-center rounded-full bg-white/10 text-white backdrop-blur-sm transition hover:bg-white/25 sm:-right-12 sm:-top-12 sm:size-11"
+            >
+              <X className="size-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
 export function WorkPage() {
   return (
     <>
@@ -1140,29 +1489,7 @@ export function WorkPage() {
         </div>
       </section>
 
-      <section className="bg-surface-warm px-5 py-16 sm:px-8 lg:py-24">
-        <div className="mx-auto max-w-[1260px]">
-          <div className="max-w-2xl">
-            <Eyebrow>Where we have made a difference</Eyebrow>
-            <h2 className="mt-5 font-display text-3xl font-bold leading-tight text-navy sm:text-4xl lg:text-[46px]">
-              Past projects and outreach.
-            </h2>
-            <p className="mt-4 text-base leading-7 text-muted-foreground">
-              From distributing exercise books to sponsoring vocational training, here are some of the ways {org.name} has reached less privileged communities across Niger State, Nasarawa State, and the FCT.
-            </p>
-          </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {pastProjects.map((project) => (
-              <article key={project.title + project.location} className="flex flex-col rounded-xl border border-border bg-background p-6 shadow-sm">
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-green-soft text-primary"><MapPin className="size-4" aria-hidden="true" /></span>
-                <h3 className="mt-4 font-display text-base font-bold text-navy">{project.title}</h3>
-                <p className="mt-1 text-xs font-semibold text-primary">{project.location}</p>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">{project.description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ProjectShowcase />
 
       <section className="px-5 py-16 sm:px-8 lg:py-24">
         <div className="mx-auto max-w-[1260px]">
@@ -1310,6 +1637,203 @@ export function ArticlePage() {
           <Button asChild variant="outline" className="mt-6 min-h-11"><Link to="/news">Back to news <ArrowRight aria-hidden="true" /></Link></Button>
         </div>
       </section>
+    </>
+  );
+}
+
+// ─── Gallery page ─────────────────────────────────────────────────────────────
+
+const galleryItems = [
+  // Field work & outreach
+  { src: "/IMG-20230518-WA0045.jpg",   alt: "Free health screening outreach — blood pressure check for community members",          category: "Outreach" },
+  { src: "/IMG-20230525-WA0055.jpg",   alt: "MDRF health outreach — medical check for a community member",                          category: "Outreach" },
+  { src: "/IMG-20230601-WA0047.jpg",   alt: "MDRF free health outreach — large turnout in the community",                           category: "Outreach" },
+  { src: "/IMG-20240810-WA0058.jpg",   alt: "MDRF health outreach — community members receive free medical services",               category: "Outreach" },
+  { src: "/IMG-20240810-WA0067.jpg",   alt: "MDRF health outreach — free blood pressure screening for community women",             category: "Outreach" },
+  // Events & programmes
+  { src: "/IMG-20231107-WA0052.jpg",   alt: "MDRF founder speaking at a foundation event",                                          category: "Events" },
+  { src: "/IMG-20231107-WA0054.jpg",   alt: "MDRF team and community partners at a foundation programme",                           category: "Events" },
+  { src: "/New hero.jpg",              alt: "MDRF team with children and community members at a foundation event",                   category: "Events" },
+  { src: "/HHH (4).JPG",              alt: "MDRF founder Helen Kande Umar receiving an Award of Honour",                            category: "Events" },
+  { src: "/HHH (2).JPG",              alt: "MDRF founder speaking at a women's empowerment event",                                  category: "Events" },
+  // Community & partnerships
+  { src: "/women.jpg",                alt: "MDRF team on a community empowerment visit with women",                                  category: "Community" },
+  { src: "/About.jpg",                alt: "MDRF founder and team member at an organisational event",                                category: "Community" },
+  { src: "/IMG-20231021-WA0041.jpg",  alt: "MDRF team at a community outreach programme",                                           category: "Community" },
+  { src: "/IMG-20231021-WA0015.jpg",  alt: "MDRF community outreach — a portrait of service",                                       category: "Community" },
+  { src: "/HHH (5).JPG",             alt: "MDRF team and partners at a programme event",                                            category: "Community" },
+  { src: "/HHH (6).JPG",             alt: "MDRF leadership and stakeholders at an official engagement",                             category: "Community" },
+  // People & stories
+  { src: "/hero11.jpg",               alt: "A mother holding her children close — the families MDRF exists to lift out of poverty", category: "Stories" },
+  { src: "/hero12.jpg",               alt: "A resilient woman in her community — the people MDRF serves",                           category: "Stories" },
+  { src: "/hero13.jpg",               alt: "Community member whose life MDRF's mission can change",                                 category: "Stories" },
+  { src: "/young people.jpg",         alt: "Two young women full of hope — the future MDRF helps protect",                          category: "Stories" },
+  { src: "/IDP PIC 1.jpg",           alt: "Displaced community members receiving MDRF outreach support",                            category: "Stories" },
+  { src: "/IDP picture.jpg",         alt: "Community member supported through MDRF relief programme",                               category: "Stories" },
+] as const;
+
+const galleryCategories = ["All", "Outreach", "Events", "Community", "Stories"] as const;
+type GalleryCategory = typeof galleryCategories[number];
+
+export function GalleryPage() {
+  const [active, setActive] = useState<GalleryCategory>("All");
+  const [lightbox, setLightbox] = useState<number | null>(null);
+  const { ref, inView } = useInView({ threshold: 0.05 });
+
+  const filtered = active === "All"
+    ? galleryItems
+    : galleryItems.filter((i) => i.category === active);
+
+  // Keyboard navigation in lightbox
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (lightbox === null) return;
+      if (e.key === "ArrowRight") setLightbox((p) => p !== null ? Math.min(p + 1, filtered.length - 1) : null);
+      if (e.key === "ArrowLeft")  setLightbox((p) => p !== null ? Math.max(p - 1, 0) : null);
+      if (e.key === "Escape")     setLightbox(null);
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [lightbox, filtered.length]);
+
+  return (
+    <>
+      {/* Page hero */}
+      <section className="bg-[#0b1824] px-6 py-20 text-white sm:px-10 lg:py-28 xl:px-12">
+        <div className="mx-auto max-w-[1340px]">
+          <p className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-primary">
+            <span className="h-px w-8 bg-primary" aria-hidden="true" />
+            Our gallery
+          </p>
+          <h1
+            className="mt-5 font-display font-extrabold leading-[1.04] text-white"
+            style={{ fontSize: "clamp(2.4rem, 4.8vw, 4.2rem)" }}
+          >
+            Moments of service,<br className="hidden sm:block" />
+            <span style={{ color: "oklch(0.72 0.12 185)" }}>captured in the field.</span>
+          </h1>
+          <p className="mt-5 max-w-2xl text-[16px] leading-[1.8] text-white/60">
+            A visual record of MDRF's work across Nigeria — community health outreach, empowerment
+            programmes, education support, foundation events, and the people at the heart of our mission.
+          </p>
+        </div>
+      </section>
+
+      {/* Filter + grid */}
+      <section className="bg-[#faf9f7] px-6 py-14 sm:px-10 xl:px-12">
+        <div className="mx-auto max-w-[1340px]">
+
+          {/* Category filters */}
+          <div className="flex flex-wrap gap-2 border-b border-[#e5e7eb] pb-8" role="tablist" aria-label="Filter gallery by category">
+            {galleryCategories.map((cat) => (
+              <button
+                key={cat}
+                role="tab"
+                aria-selected={active === cat}
+                onClick={() => setActive(cat)}
+                className={[
+                  "rounded-full px-5 py-2 text-[13px] font-semibold transition-all duration-200",
+                  active === cat
+                    ? "bg-[#0b1824] text-white"
+                    : "bg-white border border-[#e5e7eb] text-[#374151] hover:border-primary hover:text-primary",
+                ].join(" ")}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          {/* Masonry-style grid */}
+          <div
+            ref={ref}
+            className="mt-8 columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4"
+          >
+            {filtered.map((item, i) => (
+              <div
+                key={item.src}
+                className="mb-4 cursor-pointer overflow-hidden break-inside-avoid"
+                style={
+                  inView
+                    ? { animation: `revealUp 0.5s ${Math.min(i * 0.04, 0.4)}s ease both` }
+                    : { opacity: 0 }
+                }
+                onClick={() => setLightbox(i)}
+                role="button"
+                tabIndex={0}
+                aria-label={`View: ${item.alt}`}
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setLightbox(i); }}
+              >
+                <div className="group relative overflow-hidden bg-[#e5e7eb]">
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    className="w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                  {/* Hover overlay */}
+                  <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <div className="p-4">
+                      <span className="inline-block rounded-full bg-primary px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                        {item.category}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* Lightbox */}
+      {lightbox !== null && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Image lightbox"
+          onClick={() => setLightbox(null)}
+        >
+          <div className="relative max-h-[90vh] max-w-5xl" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={filtered[lightbox]?.src}
+              alt={filtered[lightbox]?.alt}
+              className="max-h-[85vh] max-w-full object-contain"
+            />
+            <p className="mt-3 text-center text-sm text-white/60">{filtered[lightbox]?.alt}</p>
+
+            {/* Prev */}
+            {lightbox > 0 && (
+              <button
+                onClick={() => setLightbox((p) => p !== null ? p - 1 : null)}
+                aria-label="Previous image"
+                className="absolute -left-14 top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10"
+              >
+                <ChevronLeft className="size-5" aria-hidden="true" />
+              </button>
+            )}
+            {/* Next */}
+            {lightbox < filtered.length - 1 && (
+              <button
+                onClick={() => setLightbox((p) => p !== null ? p + 1 : null)}
+                aria-label="Next image"
+                className="absolute -right-14 top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10"
+              >
+                <ChevronRight className="size-5" aria-hidden="true" />
+              </button>
+            )}
+            {/* Close */}
+            <button
+              onClick={() => setLightbox(null)}
+              aria-label="Close lightbox"
+              className="absolute -right-14 -top-14 grid size-11 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10"
+            >
+              <X className="size-5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
     </>
   );
 }

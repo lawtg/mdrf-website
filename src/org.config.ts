@@ -47,6 +47,7 @@ export const navigation = [
   { label: "About us", to: "/about" },
   { label: "Our work", to: "/work" },
   { label: "Our approach", to: "/approach" },
+  { label: "Gallery", to: "/gallery" },
   { label: "Contact", to: "/contact" },
 ] as const;
 
@@ -141,20 +142,20 @@ export const audiences = [
   {
     title: "Widows",
     text: "Skills acquisition and entrepreneurship training that opens a path to earning, independence, and dignity.",
-    image: "/women.jpg",
-    alt: "MDRF team visiting women in the community for empowerment support",
+    image: "/IMG-20231107-WA0054.jpg",
+    alt: "MDRF team with women beneficiaries at a community empowerment programme",
   },
   {
     title: "Orphans & vulnerable children",
     text: "Tuition support, school materials, and a real chance to break out of poverty through education.",
     image: "/young people.jpg",
-    alt: "Young women joyfully embracing — hope from MDRF education and empowerment",
+    alt: "Young women full of joy — the future MDRF education support helps protect",
   },
   {
     title: "Development partners",
     text: "Shared commitment to ending poverty and expanding access to education across communities in Nigeria.",
-    image: "/Development partner.jpg",
-    alt: "Outreach worker documenting a family in the community",
+    image: "/IMG-20231107-WA0052.jpg",
+    alt: "MDRF founder speaking at a foundation event with the MDRF banner",
   },
 ] as const;
 
@@ -176,8 +177,8 @@ export const focusAreas = [
     short: "Keeping children in school and out of poverty.",
     description:
       "Through our Educate a Child project, we pay tuition and exam fees — including WAEC — and provide basic writing materials for orphans and less privileged children. Education is one of the surest means to end extreme poverty in our time.",
-    image: "/young people.jpg",
-    alt: "Young women full of joy — the future MDRF education support helps protect",
+    image: "/New hero.jpg",
+    alt: "MDRF team with children and community members at a foundation education event",
   },
   {
     number: "03",
@@ -185,8 +186,8 @@ export const focusAreas = [
     short: "Reaching the most vulnerable with practical support.",
     description:
       "We provide direct relief and small business empowerment to widows and vulnerable families in poor communities, helping them start and sustain income-generating activities that create lasting change.",
-    image: "/HHH (2).JPG",
-    alt: "MDRF founder speaking at an empowerment event for women",
+    image: "/IMG-20230518-WA0045.jpg",
+    alt: "MDRF community health outreach providing free medical services",
   },
 ] as const;
 
@@ -199,8 +200,8 @@ export const programmes = [
     title: "Learn to Thrive Project (L2T)",
     description:
       "Our flagship entrepreneurship and skills acquisition programme trains widows, orphans, and vulnerable community members to learn, earn, and lift their families out of poverty. Training covers fashion design, catering and decoration, shoe making, graphics design, and bead making.",
-    image: "/women.jpg",
-    alt: "MDRF team on a community outreach visit for the Learn to Thrive programme",
+    image: "/IMG-20231107-WA0054.jpg",
+    alt: "MDRF team at a Learn to Thrive community empowerment programme",
     collaboratorLabel: "Training fields",
     collaborator: "Fashion Design · Catering · Shoe Making · Graphics · Bead Making",
   },
@@ -210,8 +211,8 @@ export const programmes = [
     title: "Educate a Child Project",
     description:
       "We believe education is one of the surest means to end extreme poverty. Through Educate a Child, we pay tuition and exam fees — including WAEC — and provide basic writing materials for orphans and less privileged children, keeping them in school and on the path to a better future.",
-    image: "/young people.jpg",
-    alt: "Young people whose futures are protected by the MDRF Educate a Child project",
+    image: "/New hero.jpg",
+    alt: "MDRF team with children supported through the Educate a Child project",
     collaboratorLabel: "Why it matters",
     collaborator: "Over 121 million children are out of school worldwide",
   },
