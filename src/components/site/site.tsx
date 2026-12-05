@@ -856,52 +856,110 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="px-5 py-16 sm:px-8 lg:py-24">
-        <div className="mx-auto max-w-[1260px]">
+      <section className="overflow-hidden bg-white px-6 py-20 sm:px-10 lg:py-28 xl:px-12">
+        <div className="mx-auto max-w-[1340px]">
 
-          {/* Intro — tighter gap, controlled heading break */}
-          <div className="max-w-2xl">
-            <Eyebrow>How we create impact</Eyebrow>
-            <h2 className="mt-5 font-display text-3xl font-bold leading-tight text-navy sm:text-4xl lg:text-[46px]">
-              From identifying need<br className="hidden sm:block" /> to building lasting livelihoods.
-            </h2>
-            <p className="mt-4 text-base leading-7 text-muted-foreground">
-              A hands-on process that begins with listening, equips people with real skills, and looks beyond immediate relief to lasting self-reliance.
-            </p>
-          </div>
-
-          {/* Timeline */}
-          <div className="mt-10 grid gap-0 md:grid-cols-2 lg:grid-cols-5">
-            {approachSteps.map((step, i) => (
-              <article
-                key={step.number}
-                className={`relative pb-9 pl-6 last:pb-0 md:odd:pr-5
-                  lg:pb-0 lg:pl-0 lg:pr-6 lg:pt-7
-                  border-l-2 lg:border-l-0 lg:border-t-2
-                  ${i === 0
-                    ? "border-primary lg:border-primary"
-                    : "border-line-strong lg:border-line-strong"
-                  }`}
+          {/* ── Header ── */}
+          <div className="grid gap-8 border-b border-[#e5e7eb] pb-14 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+            <div>
+              <p className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-primary">
+                <span className="h-px w-8 bg-primary" aria-hidden="true" />
+                How we create impact
+              </p>
+              <h2
+                className="mt-5 font-display font-extrabold leading-[1.04] text-[#0b1824]"
+                style={{ fontSize: "clamp(2rem, 3.6vw, 3.2rem)" }}
               >
-                {/* Dot — larger and more visible */}
-                <span
-                  className={`absolute -left-[7px] top-0 size-[13px] rounded-full border-2 border-background lg:-top-[7px] lg:left-0
-                    ${i === 0 ? "bg-primary" : "bg-line-strong"}`}
-                  aria-hidden="true"
-                />
-                {/* Number */}
-                <span className={`font-display text-xs font-bold tracking-widest ${i === 0 ? "text-primary" : "text-muted-foreground"}`}>
-                  {step.number}
+                From identifying need<br className="hidden sm:block" />
+                <span style={{ color: "oklch(0.72 0.12 185)" }}>
+                  {" "}to lasting livelihoods.
                 </span>
-                {/* Step card — first step highlighted */}
-                <div className={`mt-3 rounded-lg p-4 ${i === 0 ? "bg-green-soft" : ""}`}>
-                  <h3 className="font-display text-base font-semibold text-navy">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{step.text}</p>
-                </div>
-              </article>
-            ))}
+              </h2>
+            </div>
+            <div className="flex items-end">
+              <p className="text-[16px] leading-[1.85] text-[#4b5563]">
+                A hands-on process that begins with listening, equips people with real skills,
+                and looks beyond immediate relief to lasting self-reliance.
+              </p>
+            </div>
           </div>
 
+          {/* ── Steps — desktop: horizontal track, mobile: vertical stack ── */}
+          <div className="mt-14">
+
+            {/* Connecting track — desktop only */}
+            <div className="relative hidden lg:block" aria-hidden="true">
+              <div className="absolute top-[10px] left-0 right-0 h-px bg-[#e5e7eb]" />
+              <div className="absolute top-[10px] left-0 h-px bg-primary transition-all duration-700" style={{ width: "10%" }} />
+            </div>
+
+            <div className="grid gap-0 lg:grid-cols-5">
+              {approachSteps.map((step, i) => (
+                <article
+                  key={step.number}
+                  className={[
+                    // Mobile: vertical stack with left border
+                    "relative border-l-2 pl-8 pb-10 last:pb-0",
+                    "lg:border-l-0 lg:pl-0 lg:pb-0 lg:pt-10 lg:pr-8 lg:last:pr-0",
+                    i === 0 ? "border-primary" : "border-[#e5e7eb]",
+                  ].join(" ")}
+                >
+                  {/* Mobile dot */}
+                  <span
+                    className={[
+                      "absolute -left-[7px] top-0 size-3.5 rounded-full border-2 border-white lg:hidden",
+                      i === 0 ? "bg-primary" : "bg-[#e5e7eb]",
+                    ].join(" ")}
+                    aria-hidden="true"
+                  />
+
+                  {/* Desktop dot on track */}
+                  <span
+                    className={[
+                      "absolute hidden lg:block -top-[7px] left-0 size-3.5 rounded-full border-2 border-white transition-colors duration-300",
+                      i === 0 ? "bg-primary shadow-[0_0_0_4px_oklch(0.96_0.045_185)]" : "bg-[#e5e7eb]",
+                    ].join(" ")}
+                    aria-hidden="true"
+                  />
+
+                  {/* Step number — oversized, fades to teal on first */}
+                  <span
+                    className={[
+                      "block font-display text-[3.5rem] font-extrabold leading-none tabular-nums",
+                      i === 0 ? "text-[oklch(0.92_0.045_185)]" : "text-[#f3f4f6]",
+                    ].join(" ")}
+                    aria-hidden="true"
+                  >
+                    {step.number}
+                  </span>
+
+                  {/* Thin accent line */}
+                  <div
+                    className={[
+                      "mt-4 h-[2px] w-7",
+                      i === 0 ? "bg-primary" : "bg-[#d1d5db]",
+                    ].join(" ")}
+                    aria-hidden="true"
+                  />
+
+                  {/* Title */}
+                  <h3
+                    className={[
+                      "mt-4 font-display text-[1rem] font-bold leading-snug",
+                      i === 0 ? "text-primary" : "text-[#0b1824]",
+                    ].join(" ")}
+                  >
+                    {step.title}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="mt-2 text-[14px] leading-[1.75] text-[#4b5563]">
+                    {step.text}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
 
         </div>
       </section>
