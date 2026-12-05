@@ -796,7 +796,7 @@ function PhilosophySection() {
           {philosophyPrinciples.map(({ number, title, description }, i) => (
             <article
               key={number}
-              className="group relative py-12 pr-0 sm:border-r sm:border-[#e5e7eb] sm:pr-8 sm:last:border-r-0 lg:py-14 lg:pr-10"
+              className="group relative px-6 py-12 sm:border-r sm:border-[#e5e7eb] sm:last:border-r-0 lg:px-8 lg:py-14"
               style={
                 inView
                   ? { animation: `revealUp 0.65s ${0.1 + i * 0.1}s ease both` }
