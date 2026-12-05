@@ -448,13 +448,13 @@ function PremiumHero() {
         style={{ animation: "slideInRight 1.2s 0.1s ease both" }}
       >
         <img
-          src="/hero11.jpg"
-          alt="A mother holding her children close — the families MDRF exists to lift out of poverty"
+          src="/hero7.jpg"
+          alt="A joyful child — the future MDRF exists to protect"
           width={1920}
           height={1080}
           fetchPriority="high"
           decoding="async"
-          className="h-full w-full object-cover object-[62%_center]"
+          className="h-full w-full object-cover object-center"
         />
         {/* Wide organic diagonal gradient — dark on left fading naturally into the photo */}
         <div
@@ -1669,7 +1669,7 @@ const galleryItems = [
   { src: "/HHH (5).JPG",             alt: "MDRF team and partners at a programme event",                                            category: "Community" },
   { src: "/HHH (6).JPG",             alt: "MDRF leadership and stakeholders at an official engagement",                             category: "Community" },
   // People & stories
-  { src: "/hero11.jpg",               alt: "A mother holding her children close — the families MDRF exists to lift out of poverty", category: "Stories" },
+  { src: "/hero7.jpg",               alt: "A mother holding her children close — the families MDRF exists to lift out of poverty", category: "Stories" },
   { src: "/hero12.jpg",               alt: "A resilient woman in her community — the people MDRF serves",                           category: "Stories" },
   { src: "/hero13.jpg",               alt: "Community member whose life MDRF's mission can change",                                 category: "Stories" },
   { src: "/young people.jpg",         alt: "Two young women full of hope — the future MDRF helps protect",                          category: "Stories" },
