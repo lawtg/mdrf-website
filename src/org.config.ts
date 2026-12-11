@@ -32,11 +32,10 @@ export const heroImage = "/HHH (2).JPG";
 // Replace the placeholder values below with MDRF's real phone, email, and address.
 
 export const contact = {
-  phone: "+234 803 000 0000",
+  phone: "08033449569 / 07038333497",
   email: "info@mdrfoundation.org",
-  address:
-    "Abuja, Nigeria",
-  whatsapp: "https://wa.me/2348030000000",
+  address: "Abuja, Nigeria",
+  whatsapp: "https://wa.me/2348033449569",
   location: "Abuja, Nigeria",
 };
 
