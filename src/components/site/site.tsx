@@ -88,15 +88,15 @@ function SiteHeader() {
             <Link
               key={item.to}
               to={item.to}
-              className="relative px-3 py-2 text-[13.5px] font-medium text-foreground/70 transition-colors duration-200 hover:text-navy after:absolute after:bottom-0 after:left-3 after:h-[2px] after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-[calc(100%-1.5rem)]"
-              activeProps={{ className: "text-primary after:w-[calc(100%-1.5rem)]" }}
+              className="nav-link relative px-3 py-2 text-[13.5px] font-medium text-foreground/70 transition-colors duration-200 hover:text-navy"
+              activeProps={{ className: "text-primary font-semibold", "data-active": "" } as any}
             >
               {item.label}
             </Link>
           ))}
           <Link
             to="/partnerships"
-            className="ml-3 inline-flex items-center gap-1.5 rounded-full bg-navy px-5 py-2.5 text-[13.5px] font-semibold text-white transition-all duration-200 hover:bg-primary hover:shadow-lg hover:shadow-primary/25"
+            className="btn-sweep ml-3 inline-flex items-center gap-1.5 rounded-full bg-navy px-5 py-2.5 text-[13.5px] font-semibold text-white transition-colors duration-200 hover:shadow-lg hover:shadow-navy/20"
           >
             Partner with us <ArrowRight className="size-3.5" aria-hidden="true" />
           </Link>
@@ -253,12 +253,18 @@ function PartnershipBand() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <Button asChild className="min-h-12 bg-white px-6 text-sm font-semibold text-navy hover:bg-white/90">
-            <Link to="/partnerships">Partner with {org.name} <ArrowRight aria-hidden="true" /></Link>
-          </Button>
-          <Button asChild variant="outline" className="min-h-12 border-white/50 bg-transparent px-6 text-sm font-semibold text-white hover:bg-white/10 hover:text-white">
-            <Link to="/contact">Talk to our team</Link>
-          </Button>
+          <Link
+            to="/partnerships"
+            className="btn-sweep inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-navy transition-shadow duration-200 hover:shadow-xl"
+          >
+            Partner with {org.name} <ArrowRight aria-hidden="true" />
+          </Link>
+          <Link
+            to="/contact"
+            className="btn-sweep inline-flex items-center gap-2 rounded-full border border-white/50 bg-transparent px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white/10"
+          >
+            Talk to our team
+          </Link>
         </div>
       </div>
     </section>
@@ -660,21 +666,20 @@ function MissionSection() {
             {missionCommitments.map(({ number, text }, i) => (
               <li
                 key={number}
-                className="group flex items-start gap-6 py-5 transition-colors duration-200 hover:bg-[#f0fdf9] -mx-4 px-4"
+                className="group flex cursor-default items-start gap-6 py-5 transition-all duration-200 hover:bg-[#f0fdf9] -mx-4 px-4 rounded-lg"
                 style={
                   topIn
                     ? { animation: `revealUp 0.6s ${0.22 + i * 0.1}s ease both` }
                     : { opacity: 0 }
                 }
               >
-                {/* Large number */}
                 <span
-                  className="shrink-0 font-display text-[2rem] font-extrabold leading-none tabular-nums text-[#e5e7eb] transition-colors duration-200 group-hover:text-primary"
+                  className="shrink-0 font-display text-[2rem] font-extrabold leading-none tabular-nums text-[#e5e7eb] transition-all duration-300 group-hover:text-primary group-hover:scale-110"
                   aria-hidden="true"
                 >
                   {number}
                 </span>
-                <p className="pt-1.5 text-[15px] font-medium leading-snug text-[#1f2937] group-hover:text-[#0b1824]">
+                <p className="pt-1.5 text-[15px] font-medium leading-snug text-[#1f2937] group-hover:text-[#0b1824] transition-colors duration-200">
                   {text}
                 </p>
               </li>
@@ -687,10 +692,10 @@ function MissionSection() {
       {/* ── Bottom: full-width community photo ── */}
       <div
         ref={photoRef}
-        className="relative overflow-hidden"
+        className="img-zoom relative overflow-hidden"
         style={
           photoIn
-            ? { animation: "revealUp 0.9s 0.05s ease both" }
+            ? { animation: "imageSoften 1s 0.05s ease both" }
             : { opacity: 0 }
         }
       >
@@ -796,7 +801,7 @@ function PhilosophySection() {
           {philosophyPrinciples.map(({ number, title, description }, i) => (
             <article
               key={number}
-              className="group relative px-6 py-12 sm:border-r sm:border-[#e5e7eb] sm:last:border-r-0 lg:px-8 lg:py-14"
+              className="card-lift group relative px-6 py-12 sm:border-r sm:border-[#e5e7eb] sm:last:border-r-0 lg:px-8 lg:py-14"
               style={
                 inView
                   ? { animation: `revealUp 0.65s ${0.1 + i * 0.1}s ease both` }
@@ -981,9 +986,9 @@ export function HomePage() {
           {/* Programme cards — driven from org.config.ts */}
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {programmes.map((prog) => (
-              <article key={prog.number} className="flex flex-col overflow-hidden rounded-xl border border-border bg-background shadow-sm">
-                <div className="overflow-hidden">
-                  <img src={prog.image} alt={prog.alt} width={1920} height={1280} loading="lazy" className="aspect-[16/9] w-full object-cover transition-transform duration-500 hover:scale-[1.03]" />
+              <article key={prog.number} className="card-lift flex flex-col overflow-hidden rounded-xl border border-border bg-background shadow-sm">
+                <div className="img-zoom overflow-hidden">
+                  <img src={prog.image} alt={prog.alt} width={1920} height={1280} loading="lazy" className="aspect-[16/9] w-full object-cover" />
                 </div>
                 <div className="flex flex-1 flex-col p-7">
                   <div className="flex items-center justify-between">
@@ -1002,9 +1007,12 @@ export function HomePage() {
           </div>
 
           <div className="mt-10">
-            <Button asChild variant="outline" className="min-h-11 border-navy/30 px-6 text-sm font-semibold text-navy hover:bg-navy hover:text-white">
-              <Link to="/work">See all our work <ArrowRight className="size-4" aria-hidden="true" /></Link>
-            </Button>
+            <Link
+              to="/work"
+              className="btn-sweep inline-flex items-center gap-2 rounded-full border border-navy/30 px-6 py-3 text-sm font-semibold text-navy transition-colors duration-200 hover:border-primary hover:text-white"
+            >
+              See all our work <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
           </div>
 
         </div>
@@ -1026,8 +1034,8 @@ export function HomePage() {
 
           {/* Grid — 4 images, consistent sizing, no cut-off */}
           <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-            {/* Large featured image — spans 2 cols and 2 rows */}
-            <div className="col-span-2 row-span-2 overflow-hidden rounded-xl sm:col-span-2 sm:row-span-2">
+            {/* Large featured image */}
+            <div className="img-zoom col-span-2 row-span-2 overflow-hidden rounded-xl sm:col-span-2 sm:row-span-2">
               <img
                 src="/HHH (2).JPG"
                 alt="MDRF founder speaking at a women's empowerment event"
@@ -1036,14 +1044,13 @@ export function HomePage() {
                 style={{ minHeight: "320px" }}
               />
             </div>
-            {/* Three smaller images */}
-            <div className="overflow-hidden rounded-xl">
+            <div className="img-zoom overflow-hidden rounded-xl">
               <img src="/young people.jpg" alt="Young women joyfully embracing — hope from MDRF" width={1920} height={1280} loading="lazy" className="aspect-[4/3] w-full object-cover object-center" />
             </div>
-            <div className="overflow-hidden rounded-xl">
+            <div className="img-zoom overflow-hidden rounded-xl">
               <img src="/women.jpg" alt="MDRF team on a community empowerment visit" width={1920} height={1280} loading="lazy" className="aspect-[4/3] w-full object-cover object-center" />
             </div>
-            <div className="col-span-2 overflow-hidden rounded-xl sm:col-span-2">
+            <div className="img-zoom col-span-2 overflow-hidden rounded-xl sm:col-span-2">
               <img src="/HHH (4).JPG" alt="MDRF founder Helen Kande Umar receiving an Award of Honour" width={1920} height={1280} loading="lazy" className="aspect-[16/7] w-full object-cover object-center" />
             </div>
           </div>
@@ -1092,7 +1099,7 @@ function SplitImageSection({
   return (
     <section className="px-5 py-16 sm:px-8 lg:py-24">
       <div className={`mx-auto grid max-w-[1260px] items-center gap-10 lg:grid-cols-2 lg:gap-20 ${reversed ? "lg:[&>div:first-child]:order-2" : ""}`}>
-        <div className="overflow-hidden rounded-2xl">
+        <div className="img-zoom overflow-hidden rounded-2xl">
           <img src={image} alt={alt} width={1920} height={1280} loading="lazy" className="aspect-[5/4] w-full object-cover" />
         </div>
         <div><SectionHeading eyebrow={eyebrow} title={title} /><div className="mt-6 space-y-4 text-[15px] leading-7 text-muted-foreground">{children}</div></div>
@@ -1663,8 +1670,10 @@ export function PartnershipsPage() {
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {audiences.map((item) => (
-              <article key={item.title} className="overflow-hidden rounded-xl border border-border bg-background shadow-sm">
-                <img src={item.image} alt={item.alt} loading="lazy" width={1920} height={1280} className="aspect-[4/3] w-full object-cover" />
+              <article key={item.title} className="card-lift overflow-hidden rounded-xl border border-border bg-background shadow-sm">
+                <div className="img-zoom overflow-hidden">
+                  <img src={item.image} alt={item.alt} loading="lazy" width={1920} height={1280} className="aspect-[4/3] w-full object-cover" />
+                </div>
                 <div className="p-6">
                   <h3 className="font-display text-lg font-bold text-navy">{item.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.text}</p>
