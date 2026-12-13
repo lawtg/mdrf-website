@@ -688,136 +688,164 @@ function PremiumHero() {
 }
 
 // ─── Mission section (Section 02) ────────────────────────────────────────────
-const missionCommitments = [
+const missionCards = [
   {
-    number: "01",
-    text: "Skills acquisition for widows and vulnerable women.",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-7" aria-hidden="true">
+        <path d="M12 14l9-5-9-5-9 5 9 5zm0 0v6m-4-3.5A9 9 0 0112 20a9 9 0 004-1.5" />
+      </svg>
+    ),
+    title: "Education Support",
+    text: "We pay tuition and exam fees and provide writing materials so orphans and less privileged children can stay in school and build a future beyond poverty.",
+    // soft teal tint — brand primary
+    bg: "oklch(0.96 0.045 185)",
+    iconBg: "oklch(0.72 0.12 185)",
+    blob: "M60,-50C72,-30,70,0,60,28C50,56,32,82,8,86C-16,90,-46,72,-62,48C-78,24,-80,-6,-68,-32C-56,-58,-30,-80,-4,-80C22,-80,48,-70,60,-50Z",
   },
   {
-    number: "02",
-    text: "Education support for orphans and less privileged children.",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-7" aria-hidden="true">
+        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+      </svg>
+    ),
+    title: "Women Empowerment",
+    text: "Through skills acquisition in fashion design, catering, graphics, and more, we equip widows and vulnerable women to earn a living and provide for their families.",
+    // soft navy tint — brand secondary
+    bg: "oklch(0.94 0.025 240)",
+    iconBg: "oklch(0.38 0.11 240)",
+    blob: "M50,-58C62,-42,66,-18,62,8C58,34,46,62,26,74C6,86,-22,82,-44,66C-66,50,-82,22,-80,-8C-78,-38,-58,-70,-32,-78C-6,-86,38,-74,50,-58Z",
   },
   {
-    number: "03",
-    text: "Entrepreneurship that leads to lasting self-reliance.",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-7" aria-hidden="true">
+        <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+      </svg>
+    ),
+    title: "Health & Relief",
+    text: "We provide free medical outreach, delivery kits, food relief, and direct financial support to reach the most vulnerable with dignity and practical care.",
+    // warm blush tint
+    bg: "oklch(0.96 0.025 25)",
+    iconBg: "oklch(0.49 0.19 25)",
+    blob: "M54,-46C66,-28,70,-4,64,20C58,44,42,68,20,76C-2,84,-30,76,-50,58C-70,40,-82,12,-76,-16C-70,-44,-46,-72,-20,-78C6,-84,42,-64,54,-46Z",
   },
 ] as const;
 
 function MissionSection() {
-  const { ref: topRef, inView: topIn } = useInView();
-  const { ref: photoRef, inView: photoIn } = useInView({ threshold: 0.08 });
-
-  const reveal = (delay: number) =>
-    topIn
-      ? { animation: `revealUp 0.75s ${delay}s ease both` }
-      : { opacity: 0 };
+  const { ref, inView } = useInView({ threshold: 0.08 });
 
   return (
     <section
       id="welcome"
-      className="overflow-hidden bg-[#faf9f7]"
+      className="overflow-hidden bg-white"
       aria-labelledby="mission-heading"
     >
-      {/* ── Top: two-column editorial layout ── */}
       <div
-        ref={topRef}
-        className="mx-auto grid max-w-[1340px] gap-16 px-6 py-20 sm:px-10 lg:grid-cols-[1fr_1.08fr] lg:gap-24 lg:py-28 xl:px-12"
+        ref={ref}
+        className="mx-auto max-w-[1340px] px-6 py-20 sm:px-10 lg:py-28 xl:px-12"
       >
 
-        {/* LEFT — oversized headline */}
-        <div className="flex flex-col justify-center" style={reveal(0)}>
-          <p className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-primary">
-            <span className="h-px w-8 bg-primary" aria-hidden="true" />
-            Our mission
+        {/* ── Centred header ── */}
+        <div
+          className="mx-auto max-w-2xl text-center"
+          style={inView ? { animation: "revealUp 0.7s ease both" } : { opacity: 0 }}
+        >
+          {/* Caveat superscript */}
+          <p
+            className="inline-flex items-center gap-2 text-primary"
+            style={{ fontFamily: "'Caveat', cursive", fontSize: "24px", fontWeight: 600 }}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="size-5" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            Empowering Communities Since 2017
           </p>
 
+          {/* Nunito 55px heading */}
           <h2
             id="mission-heading"
-            className="mt-6 font-display font-extrabold leading-[1.04] text-[#0b1824]"
-            style={{ fontSize: "clamp(2.4rem, 4.8vw, 4.2rem)" }}
+            className="mt-3 font-extrabold leading-[1.08] text-[#0b1824]"
+            style={{ fontFamily: "'Nunito', sans-serif", fontSize: "clamp(2.2rem, 4vw, 55px)" }}
           >
-            Every Person{" "}
-            <br className="hidden sm:block" />
-            Deserves{" "}
-            <br className="hidden sm:block" />
-            <span style={{ color: "oklch(0.72 0.12 185)" }}>
-              A Way Out Of Poverty
-            </span>
+            Foundation With A{" "}
+            <span style={{ color: "oklch(0.72 0.12 185)" }}>Difference</span>
           </h2>
 
-          {/* Thin accent rule under headline */}
-          <div
-            className="mt-8 h-px w-16 bg-primary"
-            aria-hidden="true"
+          {/* Nunito 16px subtext */}
+          <p
+            className="mt-4 leading-[1.8] text-[#4b5563]"
+            style={{ fontFamily: "'Nunito', sans-serif", fontSize: "16px" }}
+          >
+            MDRF exists to break the cycle of poverty by empowering those society often
+            overlooks — widows, orphans, and less privileged children. Through skills
+            acquisition, education support, and direct relief, we help vulnerable people
+            learn, earn, and build self-sustained lives.
+          </p>
+        </div>
+
+        {/* ── Three blob cards ── */}
+        <div className="mt-16 grid gap-8 sm:grid-cols-3">
+          {missionCards.map(({ icon, title, text, bg, iconBg, blob }, i) => (
+            <article
+              key={title}
+              className="card-lift relative flex flex-col items-start px-8 pb-10 pt-10"
+              style={
+                inView
+                  ? { animation: `revealUp 0.65s ${0.12 + i * 0.12}s ease both` }
+                  : { opacity: 0 }
+              }
+            >
+              {/* SVG blob background */}
+              <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+                <svg
+                  viewBox="-100 -100 200 200"
+                  className="absolute -top-8 -right-8 h-[280px] w-[280px] opacity-100"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path d={blob} fill={bg} />
+                </svg>
+              </div>
+
+              {/* Icon circle */}
+              <span
+                className="relative z-10 grid size-16 place-items-center rounded-full text-white shadow-md"
+                style={{ background: iconBg }}
+              >
+                {icon}
+              </span>
+
+              {/* Title */}
+              <h3
+                className="relative z-10 mt-6 font-extrabold leading-tight text-[#0b1824]"
+                style={{ fontFamily: "'Nunito', sans-serif", fontSize: "22px" }}
+              >
+                {title}
+              </h3>
+
+              {/* Description */}
+              <p
+                className="relative z-10 mt-3 leading-[1.75] text-[#4b5563]"
+                style={{ fontFamily: "'Nunito', sans-serif", fontSize: "15px" }}
+              >
+                {text}
+              </p>
+            </article>
+          ))}
+        </div>
+
+        {/* ── Full-width community photo ── */}
+        <div className="img-zoom mt-16 overflow-hidden rounded-2xl">
+          <img
+            src="/women.jpg"
+            alt="MDRF team on a community empowerment visit with women in Niger State"
+            width={1920}
+            height={800}
+            loading="lazy"
+            className="w-full object-cover object-center"
+            style={{ maxHeight: "480px" }}
           />
         </div>
 
-        {/* RIGHT — description + numbered commitments */}
-        <div className="flex flex-col justify-center" style={reveal(0.12)}>
-
-          <p className="text-[16px] leading-[1.85] text-[#374151]">
-            MDRF exists to break the cycle of poverty by empowering those society
-            often overlooks — widows, orphans, and less privileged children.
-            Through skills acquisition, entrepreneurship training, and education
-            support, we help vulnerable people learn, earn, and build
-            self-sustained lives.
-          </p>
-
-          {/* Numbered commitment rows */}
-          <ul className="mt-10 divide-y divide-[#e5e7eb]" role="list">
-            {missionCommitments.map(({ number, text }, i) => (
-              <li
-                key={number}
-                className="group flex cursor-default items-start gap-6 py-5 transition-all duration-200 hover:bg-[#f0fdf9] -mx-4 px-4 rounded-lg"
-                style={
-                  topIn
-                    ? { animation: `revealUp 0.6s ${0.22 + i * 0.1}s ease both` }
-                    : { opacity: 0 }
-                }
-              >
-                <span
-                  className="shrink-0 font-display text-[2rem] font-extrabold leading-none tabular-nums text-[#e5e7eb] transition-all duration-300 group-hover:text-primary group-hover:scale-110"
-                  aria-hidden="true"
-                >
-                  {number}
-                </span>
-                <p className="pt-1.5 text-[15px] font-medium leading-snug text-[#1f2937] group-hover:text-[#0b1824] transition-colors duration-200">
-                  {text}
-                </p>
-              </li>
-            ))}
-          </ul>
-
-        </div>
       </div>
-
-      {/* ── Bottom: full-width community photo ── */}
-      <div
-        ref={photoRef}
-        className="img-zoom relative overflow-hidden"
-        style={
-          photoIn
-            ? { animation: "imageSoften 1s 0.05s ease both" }
-            : { opacity: 0 }
-        }
-      >
-        <img
-          src="/women.jpg"
-          alt="MDRF team on a community empowerment visit with women in Niger State"
-          width={1920}
-          height={800}
-          loading="lazy"
-          className="w-full object-cover object-center"
-          style={{ maxHeight: "520px" }}
-        />
-        {/* Thin top scrim so photo flows from the off-white section */}
-        <div
-          className="absolute inset-x-0 top-0 h-16"
-          style={{ background: "linear-gradient(to bottom, #faf9f7, transparent)" }}
-          aria-hidden="true"
-        />
-      </div>
-
     </section>
   );
 }
