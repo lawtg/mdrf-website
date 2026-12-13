@@ -848,19 +848,6 @@ function MissionSection() {
           ))}
         </div>
 
-        {/* ── Full-width community photo ── */}
-        <div className="img-zoom mt-16 overflow-hidden rounded-2xl">
-          <img
-            src="/women.jpg"
-            alt="MDRF team on a community empowerment visit with women in Niger State"
-            width={1920}
-            height={800}
-            loading="lazy"
-            className="w-full object-cover object-center"
-            style={{ maxHeight: "480px" }}
-          />
-        </div>
-
       </div>
     </section>
   );
