@@ -281,6 +281,15 @@ h4 {
   to   { opacity: 1; transform: scale(1); }
 }
 
+/* Hide scrollbar for carousel track */
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
 /* ── Global interaction tokens ───────────────────────────────────────────── */
 
 /* Button sweep — fill left to right on hover */

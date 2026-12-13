@@ -1072,6 +1072,220 @@ function AboutSplitSection() {
   );
 }
 
+// ─── Projects carousel (Section 03b) ─────────────────────────────────────────
+const projectCards = [
+  {
+    tag: "Education",
+    tagColor: "oklch(0.72 0.12 185)",
+    image: "/MDRF/IMG-20231021-WA0049.jpg",
+    alt: "MDRF exercise books distribution at Angwa Rimi Primary School",
+    title: "Exercise Books Distribution",
+    description: "Free exercise books and writing materials distributed to hundreds of less privileged pupils in Suleja.",
+    location: "Angwa Rimi, Kwamba — Niger State",
+  },
+  {
+    tag: "Health",
+    tagColor: "oklch(0.38 0.11 240)",
+    image: "/MDRF/IMG-20231021-WA0041.jpg",
+    alt: "MDRF free medical outreach in Kwamba, Suleja",
+    title: "Free Medical Outreach",
+    description: "Free blood pressure screening and medical consultations for community members who cannot afford healthcare.",
+    location: "Kwamba, Suleja — Niger State",
+  },
+  {
+    tag: "Maternal",
+    tagColor: "oklch(0.72 0.12 185)",
+    image: "/1a/WhatsApp Image 2026-12-02 at 8.23.35 AM.jpeg",
+    alt: "MDRF delivery kits distribution at General Hospital Tafa LGA",
+    title: "Delivery Kits for Pregnant Women",
+    description: "Essential delivery kits distributed to expectant mothers at General Hospital Angwa Yakubu.",
+    location: "Tafa LGA — Niger State",
+  },
+  {
+    tag: "Empowerment",
+    tagColor: "oklch(0.49 0.19 25)",
+    image: "/MDRF/IMG-20231107-WA0052.jpg",
+    alt: "MDRF women empowerment programme event",
+    title: "Women Empowerment Programme",
+    description: "Major empowerment event equipping widows and vulnerable women with skills and knowledge to earn a living.",
+    location: "Suleja — Niger State",
+  },
+  {
+    tag: "Drug Awareness",
+    tagColor: "oklch(0.38 0.11 240)",
+    image: "/MDRF/NDLEA 4.jfif",
+    alt: "MDRF and NDLEA drug abuse enlightenment campaign",
+    title: "Anti-Drug Abuse Campaign",
+    description: "Public enlightenment seminar against drug abuse in collaboration with NDLEA, reaching community members.",
+    location: "Suleja — Niger State",
+  },
+  {
+    tag: "Relief",
+    tagColor: "oklch(0.72 0.12 185)",
+    image: "/MDRF/IMG-20240810-WA0040.jpg",
+    alt: "MDRF food and relief distribution",
+    title: "Food & Relief Distribution",
+    description: "Food items and essential supplies distributed to families in need across the community.",
+    location: "Karu — Nasarawa State",
+  },
+  {
+    tag: "Events",
+    tagColor: "oklch(0.49 0.19 25)",
+    image: "/MDRF/HHH (4).JPG",
+    alt: "MDRF foundation awards and recognition ceremony",
+    title: "Foundation Awards Ceremony",
+    description: "MDRF recognised with an Award of Honour for outstanding contributions to poverty alleviation.",
+    location: "Abuja — FCT",
+  },
+  {
+    tag: "Support",
+    tagColor: "oklch(0.38 0.11 240)",
+    image: "/MDRF/MRS JUMAI PIC 1.jpg",
+    alt: "MDRF financial support to widows",
+    title: "Financial Support to Widows",
+    description: "Direct financial support delivered to widows and less privileged individuals in their homes.",
+    location: "Minna — Niger State",
+  },
+] as const;
+
+function ProjectsCarousel() {
+  const { ref, inView } = useInView({ threshold: 0.05 });
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const scroll = (dir: "left" | "right") => {
+    const el = trackRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir === "right" ? 340 : -340, behavior: "smooth" });
+  };
+
+  return (
+    <section className="overflow-hidden bg-[#faf9f7] py-20 lg:py-28" aria-labelledby="projects-carousel-heading">
+      <div ref={ref} className="mx-auto max-w-[1340px] px-6 sm:px-10 xl:px-12">
+
+        {/* Header */}
+        <div
+          className="flex flex-wrap items-end justify-between gap-6"
+          style={inView ? { animation: "revealUp 0.7s ease both" } : { opacity: 0 }}
+        >
+          <div>
+            <p
+              className="inline-flex items-center gap-2 text-primary"
+              style={{ fontFamily: "'Caveat', cursive", fontSize: "24px", fontWeight: 600 }}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="size-5" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+              Our Past Projects
+            </p>
+            <h2
+              id="projects-carousel-heading"
+              className="mt-2 font-extrabold leading-[1.1] text-[#0b1824]"
+              style={{ fontFamily: "'Nunito', sans-serif", fontSize: "clamp(1.8rem, 3.2vw, 46px)" }}
+            >
+              Work We Have Done{" "}
+              <span style={{ color: "oklch(0.72 0.12 185)" }}>In Communities</span>
+            </h2>
+          </div>
+
+          {/* Prev / Next */}
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => scroll("left")}
+              aria-label="Scroll left"
+              className="grid size-11 place-items-center rounded-full border border-[#e5e7eb] bg-white text-[#0b1824] transition-all duration-200 hover:border-primary hover:bg-primary hover:text-white"
+            >
+              <ChevronLeft className="size-5" aria-hidden="true" />
+            </button>
+            <button
+              onClick={() => scroll("right")}
+              aria-label="Scroll right"
+              className="grid size-11 place-items-center rounded-full bg-primary text-white transition-all duration-200 hover:bg-primary/85"
+            >
+              <ChevronRight className="size-5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        {/* Scrollable track */}
+        <div
+          ref={trackRef}
+          className="mt-10 flex gap-5 overflow-x-auto pb-4 scrollbar-hide"
+          style={{ scrollSnapType: "x mandatory", WebkitOverflowScrolling: "touch" }}
+        >
+          {projectCards.map((card, i) => (
+            <article
+              key={card.title}
+              className="card-lift group flex w-[300px] shrink-0 flex-col overflow-hidden rounded-2xl border border-[#e5e7eb] bg-white"
+              style={{
+                scrollSnapAlign: "start",
+                ...(inView ? { animation: `revealUp 0.55s ${0.05 + i * 0.06}s ease both` } : { opacity: 0 }),
+              }}
+            >
+              {/* Image */}
+              <div className="img-zoom relative overflow-hidden" style={{ height: "200px" }}>
+                <img
+                  src={card.image}
+                  alt={card.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+                {/* Tag pill */}
+                <span
+                  className="absolute left-3 top-3 rounded-full px-3 py-1 text-[12px] font-bold text-white shadow-sm"
+                  style={{ background: card.tagColor, fontFamily: "'Nunito', sans-serif" }}
+                >
+                  {card.tag}
+                </span>
+              </div>
+
+              {/* Content */}
+              <div className="flex flex-1 flex-col p-5">
+                <h3
+                  className="font-extrabold leading-snug text-[#0b1824]"
+                  style={{ fontFamily: "'Nunito', sans-serif", fontSize: "17px" }}
+                >
+                  {card.title}
+                </h3>
+                <p
+                  className="mt-2 flex-1 leading-[1.65] text-[#4b5563]"
+                  style={{ fontFamily: "'Nunito', sans-serif", fontSize: "13.5px" }}
+                >
+                  {card.description}
+                </p>
+                {/* Location */}
+                <div className="mt-4 flex items-center gap-1.5 border-t border-[#f3f4f6] pt-4 text-primary">
+                  <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+                  <span
+                    className="truncate font-semibold"
+                    style={{ fontFamily: "'Nunito', sans-serif", fontSize: "12px" }}
+                  >
+                    {card.location}
+                  </span>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* View all link */}
+        <div
+          className="mt-8 flex justify-center"
+          style={inView ? { animation: "revealUp 0.6s 0.3s ease both" } : { opacity: 0 }}
+        >
+          <Link
+            to="/work"
+            className="btn-sweep inline-flex items-center gap-2 rounded-full border border-primary px-7 py-3 font-bold text-primary transition-colors duration-300 hover:text-white"
+            style={{ fontFamily: "'Nunito', sans-serif", fontSize: "15px" }}
+          >
+            View All Projects <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+      </div>
+    </section>
+  );
+}
+
 // ─── Philosophy section (Section 03 — What Guides Us) ────────────────────────
 const philosophyPrinciples = [
   {
@@ -1202,6 +1416,8 @@ export function HomePage() {
       <MissionSection />
 
       <AboutSplitSection />
+
+      <ProjectsCarousel />
 
       <PhilosophySection />
 
