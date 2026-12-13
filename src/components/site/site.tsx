@@ -866,6 +866,225 @@ function MissionSection() {
   );
 }
 
+// ─── About split section (Section 02b) ───────────────────────────────────────
+function AboutSplitSection() {
+  const { ref, inView } = useInView({ threshold: 0.08 });
+
+  const reveal = (delay: number) =>
+    inView ? { animation: `revealUp 0.7s ${delay}s ease both` } : { opacity: 0 };
+
+  return (
+    <section className="overflow-hidden bg-[#faf9f7]" aria-labelledby="about-split-heading">
+      <div
+        ref={ref}
+        className="mx-auto grid max-w-[1340px] items-center gap-12 px-6 py-20 sm:px-10 lg:grid-cols-2 lg:gap-20 lg:py-28 xl:px-12"
+      >
+
+        {/* ══ LEFT — photo collage ══ */}
+        <div className="relative" style={reveal(0)}>
+
+          {/* Main large image */}
+          <div className="img-zoom relative overflow-hidden rounded-2xl">
+            <img
+              src="/hero11.jpg"
+              alt="A mother and children — the families MDRF exists to empower"
+              width={1920} height={1080} loading="lazy"
+              className="w-full object-cover"
+              style={{ height: "420px", filter: "grayscale(30%)" }}
+            />
+            {/* Dark overlay */}
+            <div className="absolute inset-0 bg-[#0b1824]/30 rounded-2xl" aria-hidden="true" />
+            {/* Play button */}
+            <Link
+              to="/work"
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 grid size-16 place-items-center rounded-full border-2 border-white bg-white/10 text-white backdrop-blur-sm transition-all duration-300 hover:bg-primary hover:border-primary hover:scale-110"
+              aria-label="See our work"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" className="size-6 translate-x-0.5" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </Link>
+          </div>
+
+          {/* Top-left inset photo */}
+          <div className="img-zoom absolute -top-5 -left-5 hidden h-36 w-36 overflow-hidden rounded-xl border-4 border-white shadow-xl sm:block">
+            <img
+              src="/young people.jpg"
+              alt="Young women — MDRF beneficiaries"
+              width={400} height={400} loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </div>
+
+          {/* Bottom-right inset photo */}
+          <div className="img-zoom absolute -bottom-5 -right-5 hidden h-40 w-44 overflow-hidden rounded-xl border-4 border-white shadow-xl sm:block">
+            <img
+              src="/New hero.jpg"
+              alt="MDRF team at a foundation event"
+              width={400} height={400} loading="lazy"
+              className="h-full w-full object-cover object-top"
+            />
+          </div>
+
+          {/* Vertical dark banner */}
+          <div
+            className="absolute -left-4 top-1/2 hidden -translate-y-1/2 items-center justify-center rounded-lg px-3 py-6 lg:flex"
+            style={{ background: "oklch(0.38 0.11 240)", writingMode: "vertical-rl" }}
+            aria-hidden="true"
+          >
+            <span
+              className="select-none text-[12px] font-bold uppercase tracking-[0.2em] text-white/70"
+              style={{ transform: "rotate(180deg)" }}
+            >
+              we give{" "}
+              <span style={{ color: "oklch(0.72 0.12 185)" }}>support</span>
+              {" "}to those in need
+            </span>
+          </div>
+
+        </div>
+
+        {/* ══ RIGHT — content ══ */}
+        <div className="flex flex-col gap-0">
+
+          {/* Caveat eyebrow */}
+          <p
+            className="inline-flex items-center gap-2 text-primary"
+            style={{
+              fontFamily: "'Caveat', cursive",
+              fontSize: "24px",
+              fontWeight: 600,
+              ...(reveal(0.1) as React.CSSProperties),
+            }}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="size-5 shrink-0" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            Empowering Lives Since 2017
+          </p>
+
+          {/* Nunito heading */}
+          <h2
+            id="about-split-heading"
+            className="mt-3 font-extrabold leading-[1.1] text-[#0b1824]"
+            style={{
+              fontFamily: "'Nunito', sans-serif",
+              fontSize: "clamp(2rem, 3.8vw, 48px)",
+              ...(reveal(0.14) as React.CSSProperties),
+            }}
+          >
+            Helping Each Other Can Make{" "}
+            <span style={{ color: "oklch(0.72 0.12 185)" }}>Communities</span>
+            {" "}Better
+          </h2>
+
+          {/* Subtext */}
+          <p
+            className="mt-4 leading-[1.8] text-[#4b5563]"
+            style={{
+              fontFamily: "'Nunito', sans-serif",
+              fontSize: "16px",
+              ...(reveal(0.2) as React.CSSProperties),
+            }}
+          >
+            MDRF exists to break the cycle of poverty by empowering those society often
+            overlooks. Through skills acquisition, education support, and direct relief,
+            we help vulnerable people learn, earn, and build self-sustained lives.
+          </p>
+
+          {/* Two mini features */}
+          <div
+            className="mt-8 grid grid-cols-2 gap-5"
+            style={reveal(0.26) as React.CSSProperties}
+          >
+            {[
+              {
+                icon: (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="size-6" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0v6" />
+                  </svg>
+                ),
+                title: "Skills Training",
+                text: "Practical vocational skills that open doors to income and independence.",
+              },
+              {
+                icon: (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="size-6" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                ),
+                title: "Direct Support",
+                text: "Hands-on relief and financial support delivered with dignity.",
+              },
+            ].map(({ icon, title, text }) => (
+              <div key={title} className="flex items-start gap-3">
+                <span className="mt-0.5 grid size-11 shrink-0 place-items-center rounded-xl text-primary" style={{ background: "oklch(0.96 0.045 185)" }}>
+                  {icon}
+                </span>
+                <div>
+                  <p className="font-extrabold text-[#0b1824]" style={{ fontFamily: "'Nunito', sans-serif", fontSize: "15px" }}>{title}</p>
+                  <p className="mt-0.5 leading-snug text-[#4b5563]" style={{ fontFamily: "'Nunito', sans-serif", fontSize: "13px" }}>{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Checklist */}
+          <ul
+            className="mt-7 space-y-3"
+            style={reveal(0.32) as React.CSSProperties}
+          >
+            {[
+              "Reached vulnerable families across Niger State, Nasarawa State & the FCT.",
+              "Provided free education materials to hundreds of less privileged children.",
+              "Delivered free health outreach to communities who cannot afford care.",
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-3">
+                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-primary text-white">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} className="size-3" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <span className="leading-snug text-[#374151]" style={{ fontFamily: "'Nunito', sans-serif", fontSize: "15px" }}>
+                  {item}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          {/* CTA row */}
+          <div
+            className="mt-9 flex flex-wrap items-center gap-6"
+            style={reveal(0.38) as React.CSSProperties}
+          >
+            <Link
+              to="/about"
+              className="btn-sweep inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-bold text-white shadow-md shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+              style={{ fontFamily: "'Nunito', sans-serif", fontSize: "15px" }}
+            >
+              More About Us
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+            <a
+              href="tel:08033449569"
+              className="flex items-center gap-3 transition-colors duration-200 hover:text-primary"
+            >
+              <span className="grid size-11 shrink-0 place-items-center rounded-full border-2 border-primary text-primary">
+                <Phone className="size-4" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-[#9ca3af]">Phone</p>
+                <p className="font-bold text-[#0b1824]" style={{ fontFamily: "'Nunito', sans-serif", fontSize: "15px" }}>08033449569</p>
+              </div>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // ─── Philosophy section (Section 03 — What Guides Us) ────────────────────────
 const philosophyPrinciples = [
   {
@@ -994,6 +1213,8 @@ export function HomePage() {
       <PremiumHero />
 
       <MissionSection />
+
+      <AboutSplitSection />
 
       <PhilosophySection />
 
