@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, type FormEvent, type ReactNode } from "react";
+import { useState, useEffect, useRef, useCallback, type FormEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -440,99 +440,181 @@ const impactPillars = [
   },
 ] as const;
 
-// ─── Premium editorial hero ───────────────────────────────────────────────────
+// ─── Hero slideshow ───────────────────────────────────────────────────────────
+const heroSlides = [
+  {
+    src: "/hero7.jpg",
+    alt: "A joyful child — the future MDRF exists to protect",
+    position: "object-center",
+  },
+  {
+    src: "/hero11.jpg",
+    alt: "A mother holding her children — families MDRF exists to lift out of poverty",
+    position: "object-[62%_center]",
+  },
+] as const;
+
+const HERO_INTERVAL = 6000;
+
 function PremiumHero() {
+  const [current, setCurrent] = useState(0);
+  const [animKey, setAnimKey] = useState(0); // bumping this re-triggers text animation
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const advance = useCallback(() => {
+    setCurrent((c) => (c + 1) % heroSlides.length);
+    setAnimKey((k) => k + 1);
+  }, []);
+
+  const goTo = useCallback((i: number) => {
+    setCurrent(i);
+    setAnimKey((k) => k + 1);
+    if (timerRef.current) clearInterval(timerRef.current);
+    timerRef.current = setInterval(advance, HERO_INTERVAL);
+  }, [advance]);
+
+  useEffect(() => {
+    timerRef.current = setInterval(advance, HERO_INTERVAL);
+    return () => { if (timerRef.current) clearInterval(timerRef.current); };
+  }, [advance]);
+
   return (
     <section
       className="relative isolate overflow-hidden bg-[#0b1824]"
       aria-label="MDRF hero"
       style={{ minHeight: "calc(100vh - 72px)" }}
     >
-      {/* ══ Full-bleed photo — covers the entire hero ══ */}
+      {/* ── Slides ── */}
+      {heroSlides.map((slide, i) => (
+        <div
+          key={slide.src}
+          aria-hidden={i !== current}
+          className="absolute inset-0 -z-10 transition-opacity duration-[1100ms] ease-in-out"
+          style={{ opacity: i === current ? 1 : 0 }}
+        >
+          <img
+            src={slide.src}
+            alt={slide.alt}
+            width={1920}
+            height={1080}
+            fetchPriority={i === 0 ? "high" : undefined}
+            loading={i === 0 ? "eager" : "lazy"}
+            className={`h-full w-full object-cover ${slide.position}`}
+            style={{ filter: "grayscale(100%)" }}
+          />
+        </div>
+      ))}
+
+      {/* ── Gradient overlay ── */}
       <div
         className="absolute inset-0 -z-10"
-        style={{ animation: "slideInRight 1.2s 0.1s ease both" }}
-      >
-        <img
-          src="/hero7.jpg"
-          alt="A joyful child — the future MDRF exists to protect"
-          width={1920}
-          height={1080}
-          fetchPriority="high"
-          decoding="async"
-          className="h-full w-full object-cover object-center"
-        />
-        {/* Wide organic diagonal gradient — dark on left fading naturally into the photo */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: [
-              /* Primary dark zone — text lives here, fully opaque */
-              "linear-gradient(105deg,",
-              "  #0b1824 0%,",
-              "  #0b1824 22%,",
-              "  rgba(11,24,36,0.96) 30%,",
-              "  rgba(11,24,36,0.80) 40%,",
-              "  rgba(11,24,36,0.50) 52%,",
-              "  rgba(11,24,36,0.18) 65%,",
-              "  rgba(11,24,36,0.04) 78%,",
-              "  transparent 90%",
-              ")",
-            ].join(""),
-          }}
-          aria-hidden="true"
-        />
-        {/* Bottom vignette — anchors pillars row */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-40"
-          style={{ background: "linear-gradient(to top, rgba(11,24,36,0.65) 0%, transparent 100%)" }}
-          aria-hidden="true"
-        />
-      </div>
+        style={{
+          background: [
+            "linear-gradient(105deg,",
+            "  rgba(11,24,36,0.97) 0%,",
+            "  rgba(11,24,36,0.92) 25%,",
+            "  rgba(11,24,36,0.70) 42%,",
+            "  rgba(11,24,36,0.35) 60%,",
+            "  rgba(11,24,36,0.08) 78%,",
+            "  transparent 92%",
+            ")",
+          ].join(""),
+        }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-x-0 bottom-0 -z-10 h-40"
+        style={{ background: "linear-gradient(to top, rgba(11,24,36,0.70) 0%, transparent 100%)" }}
+        aria-hidden="true"
+      />
 
-      {/* ══ Content ══ */}
+      {/* ── Content ── */}
       <div
         className="relative z-10 mx-auto flex max-w-[1440px] flex-col justify-between px-6 pb-10 pt-14 sm:px-10 lg:px-14 lg:py-20"
         style={{ minHeight: "calc(100vh - 72px)" }}
       >
-        {/* Messaging — constrained to left ~48% so photo shows naturally on right */}
         <div className="flex flex-1 flex-col justify-center">
-          <div className="max-w-[520px]">
+          <div className="max-w-[600px]">
 
             {/* Eyebrow */}
             <div
               className="flex items-center gap-3 opacity-0"
               style={{ animation: "fadeSlideUp 0.6s 0.1s ease forwards" }}
             >
-              <span
-                className="h-px bg-primary"
-                aria-hidden="true"
-                style={{ width: 0, animation: "revealLine 0.5s 0.4s ease forwards" }}
-              />
+              <span className="h-px w-8 bg-primary" aria-hidden="true" />
               <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/55">
                 Together we can
               </p>
             </div>
 
-            {/* Headline */}
+            {/* Headline — word-by-word drop on each slide */}
             <h1
-              className="mt-5 font-display font-extrabold leading-[1.04] text-white opacity-0"
-              style={{
-                fontSize: "clamp(2.8rem, 5.5vw, 5rem)",
-                animation: "fadeSlideUp 0.75s 0.2s ease forwards",
-              }}
+              className="mt-5 font-display font-extrabold leading-[1.08] text-white"
+              style={{ fontSize: "clamp(2.8rem, 5.8vw, 5.2rem)" }}
+              aria-label="Giving Help To Those People Who Need It."
             >
-              <span className="block">Empower.</span>
-              <span className="block">Educate.</span>
-              <span className="block" style={{ color: "oklch(0.72 0.12 185)" }}>
-                End Poverty.
+              {/* Line 1 */}
+              <span className="block overflow-hidden">
+                {["Giving", "Help"].map((word, wi) => (
+                  <span
+                    key={`${animKey}-l1-${wi}`}
+                    className="inline-block"
+                    style={{
+                      animation: `wordDrop 0.55s ${0.15 + wi * 0.09}s cubic-bezier(0.22,1,0.36,1) both`,
+                      marginRight: "0.28em",
+                    }}
+                  >
+                    {word}
+                  </span>
+                ))}
+              </span>
+              {/* Line 2 */}
+              <span className="block overflow-hidden">
+                {["To", "Those"].map((word, wi) => (
+                  <span
+                    key={`${animKey}-l2-${wi}`}
+                    className="inline-block"
+                    style={{
+                      animation: `wordDrop 0.55s ${0.28 + wi * 0.09}s cubic-bezier(0.22,1,0.36,1) both`,
+                      marginRight: "0.28em",
+                    }}
+                  >
+                    {word}
+                  </span>
+                ))}
+              </span>
+              {/* Line 3 — accent word */}
+              <span className="block overflow-hidden">
+                {["People", "Who", "Need"].map((word, wi) => (
+                  <span
+                    key={`${animKey}-l3-${wi}`}
+                    className="inline-block"
+                    style={{
+                      animation: `wordDrop 0.55s ${0.40 + wi * 0.09}s cubic-bezier(0.22,1,0.36,1) both`,
+                      marginRight: "0.28em",
+                      color: wi === 0 ? "oklch(0.72 0.12 185)" : "white",
+                    }}
+                  >
+                    {word}
+                  </span>
+                ))}
+                <span
+                  key={`${animKey}-l3-it`}
+                  className="inline-block text-white"
+                  style={{
+                    animation: `wordDrop 0.55s 0.68s cubic-bezier(0.22,1,0.36,1) both`,
+                  }}
+                >
+                  It.
+                </span>
               </span>
             </h1>
 
             {/* Subtext */}
             <p
-              className="mt-6 max-w-[390px] text-[15px] leading-[1.8] text-white/65 opacity-0"
-              style={{ animation: "fadeSlideUp 0.7s 0.35s ease forwards" }}
+              key={`${animKey}-sub`}
+              className="mt-6 max-w-[400px] text-[15px] leading-[1.8] text-white/65"
+              style={{ animation: "fadeSlideUp 0.7s 0.72s ease both" }}
             >
               We equip widows, orphans, and vulnerable children with the skills,
               education, and support they need to earn a living, stay in school,
@@ -541,46 +623,65 @@ function PremiumHero() {
 
             {/* CTAs */}
             <div
-              className="mt-9 flex flex-wrap items-center gap-4 opacity-0"
-              style={{ animation: "fadeSlideUp 0.7s 0.48s ease forwards" }}
+              key={`${animKey}-cta`}
+              className="mt-9 flex flex-wrap items-center gap-4"
+              style={{ animation: "fadeSlideUp 0.7s 0.84s ease both" }}
             >
               <Link
                 to="/about"
-                className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[14px] font-semibold text-white shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/35"
+                className="btn-sweep inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[14px] font-semibold text-white shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
               >
                 Discover our mission
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
               <Link
                 to="/work"
-                className="group inline-flex items-center gap-3 text-[14px] font-semibold text-white/65 transition-all duration-200 hover:text-white"
+                className="inline-flex items-center gap-3 text-[14px] font-semibold text-white/65 transition-all duration-200 hover:text-white"
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-white/25 transition-all duration-200 group-hover:border-white/50 group-hover:bg-white/10">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-white/25 transition-all duration-200 hover:border-white/50 hover:bg-white/10">
                   <svg viewBox="0 0 24 24" fill="currentColor" className="size-4 translate-x-0.5" aria-hidden="true">
                     <path d="M8 5v14l11-7z" />
                   </svg>
                 </span>
-                Watch our story
+                Our work
               </Link>
             </div>
 
           </div>
         </div>
 
-        {/* Impact pillars — bottom row, no scroll icon */}
-        <div
-          className="flex flex-wrap gap-6 border-t border-white/10 pt-7 opacity-0"
-          style={{ animation: "popIn 0.6s 0.7s ease forwards" }}
-        >
-          {impactPillars.map((pillar) => (
-            <div key={pillar.label} className="flex items-center gap-2 text-white/60">
-              <span className="text-primary">{pillar.icon}</span>
-              <span className="text-[12px] font-semibold tracking-wide">{pillar.label}</span>
-            </div>
-          ))}
+        {/* Bottom row — pillars + dot indicators */}
+        <div className="flex flex-wrap items-end justify-between gap-6 border-t border-white/10 pt-7">
+
+          {/* Impact pillars */}
+          <div className="flex flex-wrap gap-6">
+            {impactPillars.map((pillar) => (
+              <div key={pillar.label} className="flex items-center gap-2 text-white/55">
+                <span className="text-primary">{pillar.icon}</span>
+                <span className="text-[12px] font-semibold tracking-wide">{pillar.label}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Dot indicators */}
+          <div className="flex items-center gap-2.5" role="tablist" aria-label="Hero slide indicators">
+            {heroSlides.map((_, i) => (
+              <button
+                key={i}
+                role="tab"
+                aria-selected={i === current}
+                aria-label={`Slide ${i + 1}`}
+                onClick={() => goTo(i)}
+                className={[
+                  "rounded-full transition-all duration-300",
+                  i === current ? "h-2.5 w-7 bg-primary" : "h-2.5 w-2.5 bg-white/30 hover:bg-white/55",
+                ].join(" ")}
+              />
+            ))}
+          </div>
+
         </div>
       </div>
-
     </section>
   );
 }
