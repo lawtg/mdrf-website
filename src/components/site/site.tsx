@@ -873,11 +873,11 @@ function AboutSplitSection() {
           {/* Main large image */}
           <div className="img-zoom relative overflow-hidden rounded-2xl">
             <img
-              src="/hero11.jpg"
-              alt="A mother and children — the families MDRF exists to empower"
+              src="/women.jpg"
+              alt="MDRF team on a community empowerment visit with women in Niger State"
               width={1920} height={1080} loading="lazy"
               className="w-full object-cover"
-              style={{ height: "420px", filter: "grayscale(30%)" }}
+              style={{ height: "420px" }}
             />
             {/* Dark overlay */}
             <div className="absolute inset-0 bg-[#0b1824]/30 rounded-2xl" aria-hidden="true" />
