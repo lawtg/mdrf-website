@@ -1286,6 +1286,165 @@ function ProjectsCarousel() {
   );
 }
 
+// ─── CTA Banner — three-panel split (Section 03c) ────────────────────────────
+function CtaBannerSection() {
+  const { ref, inView } = useInView({ threshold: 0.08 });
+
+  return (
+    <section
+      ref={ref}
+      className="relative overflow-hidden"
+      style={{ minHeight: "380px" }}
+      aria-label="Partner and volunteer call to action"
+    >
+      {/* ── Three panels ── */}
+      <div className="grid h-full min-h-[380px] lg:grid-cols-[1fr_1.1fr_1fr]">
+
+        {/* ═══ LEFT — dark navy overlay ═══ */}
+        <div className="relative flex flex-col justify-center overflow-hidden px-10 py-16">
+          {/* Background photo */}
+          <img
+            src="/MDRF/IMG-20231107-WA0049.jpg"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          {/* Dark overlay */}
+          <div className="absolute inset-0 bg-[#0b1824]/88" aria-hidden="true" />
+          {/* Jagged right edge — SVG clip */}
+          <div
+            className="absolute inset-y-0 right-0 hidden w-10 lg:block"
+            style={{
+              clipPath: "polygon(0 0, 60% 5%, 40% 12%, 70% 20%, 30% 28%, 65% 36%, 35% 44%, 60% 52%, 40% 60%, 70% 68%, 25% 76%, 55% 84%, 45% 92%, 60% 100%, 0 100%)",
+              background: "#0b1824",
+              zIndex: 2,
+            }}
+            aria-hidden="true"
+          />
+
+          {/* Content */}
+          <div
+            className="relative z-10"
+            style={inView ? { animation: "revealUp 0.7s 0.1s ease both" } : { opacity: 0 }}
+          >
+            {/* Icon */}
+            <div className="mb-5 inline-flex size-14 items-center justify-center rounded-full border-2 border-primary text-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="size-7" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </div>
+            <p
+              className="text-white/65"
+              style={{ fontFamily: "'Nunito', sans-serif", fontSize: "14px" }}
+            >
+              We empower those society overlooks
+            </p>
+            <h2
+              className="mt-2 font-extrabold leading-tight text-white"
+              style={{ fontFamily: "'Nunito', sans-serif", fontSize: "clamp(1.5rem, 2.5vw, 32px)" }}
+            >
+              Become A Volunteer?
+            </h2>
+            <Link
+              to="/contact"
+              className="btn-sweep mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/30"
+              style={{ fontFamily: "'Nunito', sans-serif", fontSize: "14px" }}
+            >
+              Contact Now <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+
+        {/* ═══ CENTRE — B&W photo with play button ═══ */}
+        <div className="relative hidden overflow-hidden lg:flex lg:items-center lg:justify-center">
+          <img
+            src="/hero13.jpg"
+            alt="A community member MDRF exists to serve"
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+            style={{ filter: "grayscale(100%)" }}
+          />
+          {/* Semi-dark scrim */}
+          <div className="absolute inset-0 bg-black/30" aria-hidden="true" />
+          {/* Play button */}
+          <Link
+            to="/work"
+            className="relative z-10 grid size-16 place-items-center rounded-full border-2 border-white bg-white/10 text-white backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:bg-primary hover:border-primary"
+            aria-label="See our work"
+            style={inView ? { animation: "popIn 0.6s 0.3s ease both" } : { opacity: 0 }}
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" className="size-6 translate-x-0.5" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </Link>
+        </div>
+
+        {/* ═══ RIGHT — teal overlay ═══ */}
+        <div className="relative flex flex-col justify-center overflow-hidden px-10 py-16">
+          {/* Background photo */}
+          <img
+            src="/MDRF/IMG-20240810-WA0015.jpg"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          {/* Teal overlay */}
+          <div className="absolute inset-0" style={{ background: "oklch(0.38 0.11 240 / 0.90)" }} aria-hidden="true" />
+          {/* Jagged left edge */}
+          <div
+            className="absolute inset-y-0 left-0 hidden w-10 lg:block"
+            style={{
+              clipPath: "polygon(100% 0, 40% 5%, 60% 12%, 30% 20%, 70% 28%, 35% 36%, 65% 44%, 40% 52%, 60% 60%, 30% 68%, 75% 76%, 45% 84%, 55% 92%, 40% 100%, 100% 100%)",
+              background: "oklch(0.38 0.11 240)",
+              zIndex: 2,
+            }}
+            aria-hidden="true"
+          />
+
+          {/* Content */}
+          <div
+            className="relative z-10"
+            style={inView ? { animation: "revealUp 0.7s 0.2s ease both" } : { opacity: 0 }}
+          >
+            {/* Icon */}
+            <div className="mb-5 inline-flex size-14 items-center justify-center rounded-full border-2 border-primary text-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="size-7" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0" />
+              </svg>
+            </div>
+            <p
+              className="text-white/65"
+              style={{ fontFamily: "'Nunito', sans-serif", fontSize: "14px" }}
+            >
+              Help us reach more communities
+            </p>
+            <h2
+              className="mt-2 font-extrabold leading-tight text-white"
+              style={{ fontFamily: "'Nunito', sans-serif", fontSize: "clamp(1.5rem, 2.5vw, 32px)" }}
+            >
+              Partner With Us?
+            </h2>
+            <Link
+              to="/partnerships"
+              className="btn-sweep mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+              style={{
+                fontFamily: "'Nunito', sans-serif",
+                fontSize: "14px",
+                background: "oklch(0.72 0.12 185)",
+              }}
+            >
+              Get In Touch <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  );
+}
+
 // ─── Philosophy section (Section 03 — What Guides Us) ────────────────────────
 const philosophyPrinciples = [
   {
@@ -1418,6 +1577,8 @@ export function HomePage() {
       <AboutSplitSection />
 
       <ProjectsCarousel />
+
+      <CtaBannerSection />
 
       <PhilosophySection />
 
