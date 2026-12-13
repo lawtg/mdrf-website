@@ -549,11 +549,14 @@ function PremiumHero() {
 
             {/* Headline — word-by-word drop on each slide */}
             <h1
-              className="mt-5 font-display font-extrabold leading-[1.08] text-white"
-              style={{ fontSize: "clamp(2.8rem, 5.8vw, 5.2rem)" }}
+              className="mt-5 font-extrabold leading-[1.08] text-white"
+              style={{
+                fontFamily: "'Nunito', sans-serif",
+                fontSize: "clamp(3rem, 6.5vw, 85px)",
+              }}
               aria-label="Giving Help To Those People Who Need It."
             >
-              {/* Line 1 */}
+              {/* Line 1: Giving Help */}
               <span className="block overflow-hidden">
                 {["Giving", "Help"].map((word, wi) => (
                   <span
@@ -561,14 +564,15 @@ function PremiumHero() {
                     className="inline-block"
                     style={{
                       animation: `wordDrop 0.55s ${0.15 + wi * 0.09}s cubic-bezier(0.22,1,0.36,1) both`,
-                      marginRight: "0.28em",
+                      marginRight: "0.22em",
                     }}
                   >
                     {word}
                   </span>
                 ))}
               </span>
-              {/* Line 2 */}
+
+              {/* Line 2: To Those */}
               <span className="block overflow-hidden">
                 {["To", "Those"].map((word, wi) => (
                   <span
@@ -576,37 +580,34 @@ function PremiumHero() {
                     className="inline-block"
                     style={{
                       animation: `wordDrop 0.55s ${0.28 + wi * 0.09}s cubic-bezier(0.22,1,0.36,1) both`,
-                      marginRight: "0.28em",
+                      marginRight: "0.22em",
                     }}
                   >
                     {word}
                   </span>
                 ))}
               </span>
-              {/* Line 3 — accent word */}
+
+              {/* Line 3: People — accent teal, then Who Need It. */}
               <span className="block overflow-hidden">
-                {["People", "Who", "Need"].map((word, wi) => (
+                {[
+                  { word: "People", accent: true },
+                  { word: "Who",    accent: false },
+                  { word: "Need",   accent: false },
+                  { word: "It.",    accent: false },
+                ].map(({ word, accent }, wi) => (
                   <span
                     key={`${animKey}-l3-${wi}`}
                     className="inline-block"
                     style={{
                       animation: `wordDrop 0.55s ${0.40 + wi * 0.09}s cubic-bezier(0.22,1,0.36,1) both`,
-                      marginRight: "0.28em",
-                      color: wi === 0 ? "oklch(0.72 0.12 185)" : "white",
+                      marginRight: "0.22em",
+                      color: accent ? "oklch(0.72 0.12 185)" : "white",
                     }}
                   >
                     {word}
                   </span>
                 ))}
-                <span
-                  key={`${animKey}-l3-it`}
-                  className="inline-block text-white"
-                  style={{
-                    animation: `wordDrop 0.55s 0.68s cubic-bezier(0.22,1,0.36,1) both`,
-                  }}
-                >
-                  It.
-                </span>
               </span>
             </h1>
 
