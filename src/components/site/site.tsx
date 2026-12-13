@@ -700,7 +700,6 @@ const missionCards = [
     // soft teal tint — brand primary
     bg: "oklch(0.96 0.045 185)",
     iconBg: "oklch(0.72 0.12 185)",
-    blob: "M60,-50C72,-30,70,0,60,28C50,56,32,82,8,86C-16,90,-46,72,-62,48C-78,24,-80,-6,-68,-32C-56,-58,-30,-80,-4,-80C22,-80,48,-70,60,-50Z",
   },
   {
     icon: (
@@ -713,7 +712,6 @@ const missionCards = [
     // soft navy tint — brand secondary
     bg: "oklch(0.94 0.025 240)",
     iconBg: "oklch(0.38 0.11 240)",
-    blob: "M50,-58C62,-42,66,-18,62,8C58,34,46,62,26,74C6,86,-22,82,-44,66C-66,50,-82,22,-80,-8C-78,-38,-58,-70,-32,-78C-6,-86,38,-74,50,-58Z",
   },
   {
     icon: (
@@ -726,7 +724,6 @@ const missionCards = [
     // warm blush tint
     bg: "oklch(0.96 0.025 25)",
     iconBg: "oklch(0.49 0.19 25)",
-    blob: "M54,-46C66,-28,70,-4,64,20C58,44,42,68,20,76C-2,84,-30,76,-50,58C-70,40,-82,12,-76,-16C-70,-44,-46,-72,-20,-78C6,-84,42,-64,54,-46Z",
   },
 ] as const;
 
@@ -782,52 +779,71 @@ function MissionSection() {
           </p>
         </div>
 
-        {/* ── Three blob cards ── */}
-        <div className="mt-16 grid gap-8 sm:grid-cols-3">
-          {missionCards.map(({ icon, title, text, bg, iconBg, blob }, i) => (
+        {/* ── Three premium cards ── */}
+        <div className="mt-16 grid gap-6 sm:grid-cols-3">
+          {missionCards.map(({ icon, title, text, bg, iconBg }, i) => (
             <article
               key={title}
-              className="card-lift relative flex flex-col items-start px-8 pb-10 pt-10"
+              className="card-lift group relative flex flex-col overflow-hidden rounded-2xl border border-[#e5e7eb] bg-white p-8 transition-all duration-300"
               style={
                 inView
                   ? { animation: `revealUp 0.65s ${0.12 + i * 0.12}s ease both` }
                   : { opacity: 0 }
               }
             >
-              {/* SVG blob background */}
-              <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-                <svg
-                  viewBox="-100 -100 200 200"
-                  className="absolute -top-8 -right-8 h-[280px] w-[280px] opacity-100"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path d={blob} fill={bg} />
-                </svg>
-              </div>
+              {/* Top colour band */}
+              <div
+                className="absolute inset-x-0 top-0 h-1 rounded-t-2xl transition-all duration-300 group-hover:h-1.5"
+                style={{ background: iconBg }}
+                aria-hidden="true"
+              />
 
-              {/* Icon circle */}
+              {/* Icon */}
               <span
-                className="relative z-10 grid size-16 place-items-center rounded-full text-white shadow-md"
+                className="mt-4 grid size-14 place-items-center rounded-xl text-white shadow-sm transition-transform duration-300 group-hover:scale-110"
                 style={{ background: iconBg }}
               >
                 {icon}
               </span>
 
+              {/* Number watermark */}
+              <span
+                className="absolute right-6 top-5 font-display text-[5rem] font-extrabold leading-none tabular-nums opacity-[0.04] transition-opacity duration-300 group-hover:opacity-[0.07]"
+                style={{ color: iconBg }}
+                aria-hidden="true"
+              >
+                0{i + 1}
+              </span>
+
               {/* Title */}
               <h3
-                className="relative z-10 mt-6 font-extrabold leading-tight text-[#0b1824]"
-                style={{ fontFamily: "'Nunito', sans-serif", fontSize: "22px" }}
+                className="mt-6 font-extrabold leading-tight text-[#0b1824]"
+                style={{ fontFamily: "'Nunito', sans-serif", fontSize: "21px" }}
               >
                 {title}
               </h3>
 
+              {/* Thin divider */}
+              <div
+                className="mt-4 h-px w-10 transition-all duration-300 group-hover:w-16"
+                style={{ background: iconBg }}
+                aria-hidden="true"
+              />
+
               {/* Description */}
               <p
-                className="relative z-10 mt-3 leading-[1.75] text-[#4b5563]"
+                className="mt-4 flex-1 leading-[1.75] text-[#4b5563]"
                 style={{ fontFamily: "'Nunito', sans-serif", fontSize: "15px" }}
               >
                 {text}
               </p>
+
+              {/* Subtle bottom tint */}
+              <div
+                className="absolute inset-x-0 bottom-0 h-24 rounded-b-2xl opacity-30"
+                style={{ background: `linear-gradient(to top, ${bg}, transparent)` }}
+                aria-hidden="true"
+              />
             </article>
           ))}
         </div>
