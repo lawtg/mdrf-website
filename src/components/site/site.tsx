@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Compass,
+  Facebook,
   Handshake,
   Leaf,
   Mail,
@@ -16,11 +17,14 @@ import {
   MessageCircle,
   MessagesSquare,
   Phone,
+  Search,
   Send,
   ShieldCheck,
   Sprout,
+  Twitter,
   Users,
   X,
+  Youtube,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -62,63 +66,168 @@ function BrandLogo({ footer = false }: { footer?: boolean }) {
 
 function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-white/98 backdrop-blur-md">
-      <div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+    <header className="sticky top-0 z-50 shadow-sm">
 
-        {/* ── Brand ── */}
-        <Link to="/" aria-label={`${org.name} home`} className="group flex shrink-0 items-center gap-3">
-          <img
-            src={logo.url}
-            alt={`${org.name} logo`}
-            width={120}
-            height={120}
-            className="h-11 w-11 object-contain"
-          />
-          <div className="hidden border-l border-border/60 pl-3 sm:block">
-            <span className="block font-display text-[13px] font-bold leading-tight text-navy">
-              {org.fullName}
-            </span>
-          </div>
-        </Link>
-
-        {/* ── Desktop nav ── */}
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
-          {navigation.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className="nav-link relative px-3 py-2 text-[13.5px] font-medium text-foreground/70 transition-colors duration-200 hover:text-navy"
-              activeProps={{ className: "text-primary font-semibold", "data-active": "" } as any}
+      {/* ── Top bar ── */}
+      <div className="bg-navy text-white/80">
+        <div className="mx-auto flex h-9 w-full max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+          {/* Contact info */}
+          <div className="flex items-center gap-5 text-[12px]">
+            <a
+              href={`mailto:${contact.email}`}
+              className="hidden items-center gap-1.5 transition-colors hover:text-white sm:flex"
             >
-              {item.label}
-            </Link>
-          ))}
-          <Link
-            to="/partnerships"
-            className="btn-sweep ml-3 inline-flex items-center gap-1.5 rounded-full bg-navy px-5 py-2.5 text-[13.5px] font-semibold text-white transition-colors duration-200 hover:shadow-lg hover:shadow-navy/20"
-          >
-            Partner with us <ArrowRight className="size-3.5" aria-hidden="true" />
-          </Link>
-        </nav>
+              <Mail className="size-3.5 shrink-0" aria-hidden="true" />
+              {contact.email}
+            </a>
+            <a
+              href={`tel:${contact.phone.split(" /")[0]}`}
+              className="flex items-center gap-1.5 transition-colors hover:text-white"
+            >
+              <Phone className="size-3.5 shrink-0" aria-hidden="true" />
+              {contact.phone.split(" /")[0]}
+            </a>
+          </div>
 
-        {/* ── Mobile controls ── */}
-        <div className="flex items-center gap-2 lg:hidden">
-          <Link
-            to="/partnerships"
-            className="hidden rounded-full bg-navy px-4 py-2 text-xs font-semibold text-white transition hover:bg-primary sm:inline-flex"
-          >
-            Partner with us
+          {/* Social icons */}
+          <div className="flex items-center gap-3">
+            <a
+              href={contact.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="WhatsApp"
+              className="transition-colors hover:text-white"
+            >
+              <MessageCircle className="size-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href="https://facebook.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook"
+              className="transition-colors hover:text-white"
+            >
+              <Facebook className="size-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href="https://twitter.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Twitter / X"
+              className="transition-colors hover:text-white"
+            >
+              <Twitter className="size-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href="https://youtube.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="YouTube"
+              className="transition-colors hover:text-white"
+            >
+              <Youtube className="size-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Main nav bar ── */}
+      <div className="bg-white">
+        <div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+
+          {/* ── Brand ── */}
+          <Link to="/" aria-label={`${org.name} home`} className="group flex shrink-0 items-center gap-3">
+            <img
+              src={logo.url}
+              alt={`${org.name} logo`}
+              width={120}
+              height={120}
+              className="h-11 w-11 rounded-full object-contain"
+            />
+            <div className="hidden border-l border-border/60 pl-3 sm:block">
+              <span className="block font-display text-[13px] font-bold leading-tight text-navy">
+                {org.fullName}
+              </span>
+            </div>
           </Link>
-          <button
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav"
-            onClick={() => setMenuOpen((o) => !o)}
-            className="grid size-10 place-items-center rounded-full border border-border/60 text-foreground transition hover:bg-muted"
+
+          {/* ── Desktop nav — pill background ── */}
+          <nav
+            aria-label="Main navigation"
+            className="hidden items-center rounded-full bg-primary px-2 py-1.5 lg:flex"
           >
-            {menuOpen ? <X className="size-4" aria-hidden="true" /> : <Menu className="size-4" aria-hidden="true" />}
-          </button>
+            {navigation.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="rounded-full px-4 py-2 text-[13.5px] font-semibold text-white transition-colors duration-200 hover:bg-white/20"
+                activeProps={{ className: "bg-white/25 text-white", "data-active": "" } as any}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* ── Right cluster ── */}
+          <div className="flex items-center gap-2">
+            {/* Search */}
+            <div className="relative hidden lg:flex items-center">
+              {searchOpen ? (
+                <div className="flex items-center gap-1">
+                  <input
+                    autoFocus
+                    type="search"
+                    placeholder="Search…"
+                    onBlur={() => setSearchOpen(false)}
+                    className="h-9 w-44 rounded-full border border-border/60 bg-muted px-4 text-[13px] outline-none focus:border-primary xl:w-56"
+                  />
+                  <button
+                    aria-label="Close search"
+                    onClick={() => setSearchOpen(false)}
+                    className="grid size-9 place-items-center rounded-full text-foreground/60 hover:bg-muted"
+                  >
+                    <X className="size-4" aria-hidden="true" />
+                  </button>
+                </div>
+              ) : (
+                <button
+                  aria-label="Open search"
+                  onClick={() => setSearchOpen(true)}
+                  className="grid size-10 place-items-center rounded-full text-foreground/70 transition hover:bg-muted"
+                >
+                  <Search className="size-5" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+
+            {/* Donate CTA */}
+            <Link
+              to="/partnerships"
+              className="hidden items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-md shadow-primary/20 transition hover:bg-primary/90 hover:shadow-lg lg:inline-flex"
+            >
+              Donate Now <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </Link>
+
+            {/* Mobile: "Partner" pill + hamburger */}
+            <Link
+              to="/partnerships"
+              className="hidden rounded-full bg-primary px-4 py-2 text-xs font-semibold text-white transition hover:bg-primary/90 sm:inline-flex lg:hidden"
+            >
+              Donate
+            </Link>
+            <button
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav"
+              onClick={() => setMenuOpen((o) => !o)}
+              className="grid size-10 place-items-center rounded-full border border-border/60 text-foreground transition hover:bg-muted lg:hidden"
+            >
+              {menuOpen ? <X className="size-4" aria-hidden="true" /> : <Menu className="size-4" aria-hidden="true" />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -143,9 +252,9 @@ function SiteHeader() {
           <Link
             to="/partnerships"
             onClick={() => setMenuOpen(false)}
-            className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-navy py-3 text-sm font-semibold text-white transition hover:bg-primary"
+            className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-primary py-3 text-sm font-semibold text-white transition hover:bg-primary/90"
           >
-            Partner with us <ArrowRight className="size-4" aria-hidden="true" />
+            Donate Now <ArrowUpRight className="size-4" aria-hidden="true" />
           </Link>
         </nav>
       )}
