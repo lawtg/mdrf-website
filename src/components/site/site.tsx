@@ -2678,7 +2678,7 @@ export function PageContent({ children }: { children: ReactNode }) {
 
 const boardMembers = [
   {
-    name: "Mrs. Helen Kande Umar",
+    name: "Helen Kande Umar",
     role: "Founder / Chairperson",
     image: "/board_trustee_individual_portraits/01_Helen_Kande_Umar.png",
     bio: "Helen Kande Umar is the driving force behind MDRF. With a deep personal commitment to lifting the less privileged out of poverty, she founded the Foundation in 2017 and has led it through every stage of growth — from its first community outreach to its expanding national programmes.",
