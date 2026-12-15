@@ -46,6 +46,7 @@ export const navigation = [
   { label: "About us", to: "/about" },
   { label: "Our work", to: "/work" },
   { label: "Our approach", to: "/approach" },
+  { label: "Board of Trustees", to: "/board-of-trustees" },
   { label: "Gallery", to: "/gallery" },
   { label: "Contact", to: "/contact" },
 ] as const;

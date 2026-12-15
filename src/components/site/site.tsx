@@ -2673,3 +2673,145 @@ export function ContactPage() {
 export function PageContent({ children }: { children: ReactNode }) {
   return <SiteLayout>{children}</SiteLayout>;
 }
+
+// ─── Board of Trustees ────────────────────────────────────────────────────────
+
+const boardMembers = [
+  {
+    name: "Mrs. Helen Kande Umar",
+    role: "Founder / Chairperson",
+    image: "/board_trustee_individual_portraits/01_Helen_Kande_Umar.png",
+    bio: "Helen Kande Umar is the driving force behind MDRF. With a deep personal commitment to lifting the less privileged out of poverty, she founded the Foundation in 2017 and has led it through every stage of growth — from its first community outreach to its expanding national programmes.",
+  },
+  {
+    name: "Bishop Gopep S. Luke",
+    role: "Trustee",
+    image: "/board_trustee_individual_portraits/02_Bishop_Gopep_S_Luke.png",
+    bio: "Bishop Gopep S. Luke brings decades of community leadership and pastoral experience to the Board. His counsel grounds the Foundation's work in compassion, integrity, and service.",
+  },
+  {
+    name: "Rev. Fr. Thaddeus B. Umaru",
+    role: "Trustee",
+    image: "/board_trustee_individual_portraits/03_Rev_Fr_Thaddeus_B_Umaru.jpg",
+    bio: "Rev. Fr. Thaddeus B. Umaru is a trusted community figure whose ministry among the vulnerable aligns closely with MDRF's mission to empower orphans, widows, and marginalised families.",
+  },
+  {
+    name: "Rev. Fr. Efeturu Ojokaminior",
+    role: "Trustee",
+    image: "/board_trustee_individual_portraits/04_Rev_Fr_Efeturu_Ojokaminior.png",
+    bio: "Rev. Fr. Efeturu Ojokaminior contributes strategic and pastoral insight to the Board, ensuring the Foundation maintains its focus on those most in need of support.",
+  },
+  {
+    name: "Mrs. Nkiruka Umaru",
+    role: "Trustee",
+    image: "/board_trustee_individual_portraits/05_Mrs_Nkiruka_Umaru.png",
+    bio: "Mrs. Nkiruka Umaru brings professional experience and a passion for women's empowerment that strengthens MDRF's programmes for widows and female beneficiaries across Nigeria.",
+  },
+  {
+    name: "Olawale J. Salako",
+    role: "Trustee",
+    image: "/board_trustee_individual_portraits/06_Olawale_J_Salako.png",
+    bio: "Olawale J. Salako provides governance and legal oversight to the Board, helping the Foundation operate with transparency, accountability, and full regulatory compliance.",
+  },
+  {
+    name: "Hajiya Hadiza Umar",
+    role: "Trustee",
+    image: "/board_trustee_individual_portraits/07_Hajiya_Hadiza_Umar.png",
+    bio: "Hajiya Hadiza Umar brings cultural breadth and community trust to the Board, ensuring MDRF's reach extends across diverse communities and demographics in Northern Nigeria.",
+  },
+  {
+    name: "Habib Mohammad",
+    role: "Trustee",
+    image: "/board_trustee_individual_portraits/08_Habib_Mohammad.png",
+    bio: "Habib Mohammad supports the Foundation with strategic counsel and stakeholder engagement, helping MDRF build partnerships that extend its impact on the ground.",
+  },
+] as const;
+
+export function BoardOfTrusteesPage() {
+  return (
+    <>
+      {/* ── Hero ── */}
+      <PageHero
+        eyebrow="Board of Trustees"
+        title="The people who guide and govern our mission."
+        description="MDRF's Board of Trustees provides the leadership, accountability, and strategic direction that keeps the Foundation focused on the people it serves."
+      />
+
+      {/* ── Group photo ── */}
+      <section className="bg-surface-warm px-5 py-14 sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-[1260px]">
+          <div className="overflow-hidden rounded-2xl shadow-lg">
+            <img
+              src="/Michael Dato Foundation Trustees Board.png"
+              alt="Michael Dato Relief Foundation Board of Trustees — group photograph"
+              width={1920}
+              height={900}
+              loading="lazy"
+              className="w-full object-cover object-top"
+            />
+          </div>
+          <p className="mt-4 text-center text-sm text-muted-foreground">
+            Michael Dato Relief Foundation — Board of Trustees
+          </p>
+        </div>
+      </section>
+
+      {/* ── Intro statement ── */}
+      <section className="px-5 py-14 sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-[1260px]">
+          <div className="mx-auto max-w-3xl text-center">
+            <Eyebrow>Governance</Eyebrow>
+            <h2 className="mt-5 font-display text-3xl font-bold leading-tight text-navy sm:text-4xl lg:text-[44px]">
+              Guided by integrity,<br className="hidden sm:block" /> driven by compassion.
+            </h2>
+            <p className="mt-5 text-base leading-7 text-muted-foreground">
+              Our Board of Trustees brings together faith leaders, professionals, and community advocates united by one goal: ensuring that every programme MDRF runs reaches those who need it most and delivers lasting, measurable change.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Members grid ── */}
+      <section className="bg-surface-warm px-5 pb-20 pt-4 sm:px-8 lg:pb-28">
+        <div className="mx-auto max-w-[1260px]">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {boardMembers.map((member) => (
+              <article
+                key={member.name}
+                className="group flex flex-col overflow-hidden rounded-2xl bg-background shadow-sm ring-1 ring-border transition-shadow duration-300 hover:shadow-md"
+              >
+                {/* Portrait */}
+                <div className="overflow-hidden bg-muted">
+                  <img
+                    src={member.image}
+                    alt={`Portrait of ${member.name}`}
+                    width={600}
+                    height={600}
+                    loading="lazy"
+                    className="aspect-square w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+
+                {/* Info */}
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+                    {member.role}
+                  </p>
+                  <h3 className="mt-1 font-display text-[17px] font-bold leading-snug text-navy">
+                    {member.name}
+                  </h3>
+                  <p className="mt-3 flex-1 text-[13.5px] leading-6 text-muted-foreground">
+                    {member.bio}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Closing CTA ── */}
+      <PartnershipBand />
+    </>
+  );
+}
