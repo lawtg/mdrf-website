@@ -2711,7 +2711,7 @@ const boardMembers = [
     name: "Olawale J. Salako",
     role: "Trustee",
     image: "/board_trustee_individual_portraits/06_Olawale_J_Salako.png",
-    bio: "Olawale J. Salako provides governance and legal oversight to the Board, helping the Foundation operate with transparency, accountability, and full regulatory compliance.",
+    bio: "Olawale J. Salako provides governance and financial oversight to the Board, helping the Foundation operate with transparency, accountability, and full regulatory compliance.",
   },
   {
     name: "Hajiya Hadiza Umar",
