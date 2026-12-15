@@ -2737,25 +2737,6 @@ export function BoardOfTrusteesPage() {
         description="MDRF's Board of Trustees provides the leadership, accountability, and strategic direction that keeps the Foundation focused on the people it serves."
       />
 
-      {/* ── Group photo ── */}
-      <section className="bg-surface-warm px-5 py-14 sm:px-8 lg:py-20">
-        <div className="mx-auto max-w-[1260px]">
-          <div className="overflow-hidden rounded-2xl shadow-lg">
-            <img
-              src="/Michael Dato Foundation Trustees Board.png"
-              alt="Michael Dato Relief Foundation Board of Trustees — group photograph"
-              width={1920}
-              height={900}
-              loading="lazy"
-              className="w-full object-cover object-top"
-            />
-          </div>
-          <p className="mt-4 text-center text-sm text-muted-foreground">
-            Michael Dato Relief Foundation — Board of Trustees
-          </p>
-        </div>
-      </section>
-
       {/* ── Intro statement ── */}
       <section className="px-5 py-14 sm:px-8 lg:py-20">
         <div className="mx-auto max-w-[1260px]">
