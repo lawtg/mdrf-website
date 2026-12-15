@@ -2280,51 +2280,115 @@ export function ApproachPage() {
 }
 
 export function PartnershipsPage() {
+  const [copied, setCopied] = useState(false);
+
+  function copyAccount() {
+    navigator.clipboard.writeText("1015590135").then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  }
+
   return (
     <>
-      <PageHero eyebrow="Partnerships" title="Ending poverty goes further when we work together." description={`Ending poverty is a shared responsibility. ${org.name} welcomes conversations and collaborations with people and institutions who share our commitment to empowering the less privileged.`} />
+      {/* ── Hero ── */}
+      <section className="bg-navy px-5 py-20 text-white sm:px-8 lg:py-28">
+        <div className="mx-auto max-w-[1260px] text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Make a difference</p>
+          <h1 className="mt-5 font-display text-4xl font-extrabold leading-tight sm:text-5xl lg:text-[60px]">
+            Your gift changes lives.
+          </h1>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-7 text-white/70">
+            Every donation — big or small — goes directly to widows, orphans, and children who need it most.
+          </p>
+        </div>
+      </section>
 
-      <SplitImageSection eyebrow="Why partnership matters" title="Shared purpose. Lasting impact." image={heroImage} alt="A community group at an MDRF outreach programme">
-        <p>Ending poverty takes more than a single organisation. It takes community knowledge, institutional support, and shared commitment to reach the people who need it most.</p>
-        <p>We welcome opportunities to work with development organisations, public institutions, community leaders, and individuals who share our belief that every person deserves a way out of poverty.</p>
-        <p>Partnerships described here are opportunities for future collaboration, not a claim of existing formal partnerships.</p>
-      </SplitImageSection>
+      {/* ── Donation card ── */}
+      <section className="px-5 py-16 sm:px-8 lg:py-24">
+        <div className="mx-auto max-w-lg">
+          <div className="overflow-hidden rounded-3xl border border-border shadow-xl">
 
-      <section className="bg-surface-warm px-5 py-16 sm:px-8 lg:py-24">
-        <div className="mx-auto max-w-[1260px]">
-          <div className="max-w-2xl">
-            <Eyebrow>Who we work with</Eyebrow>
-            <h2 className="mt-5 font-display text-3xl font-bold leading-tight text-navy sm:text-4xl">
-              Different partners,<br className="hidden sm:block" /> shared responsibility.
-            </h2>
-            <p className="mt-4 text-base leading-7 text-muted-foreground">We welcome conversations with people and organizations interested in empowering widows, orphans, and less privileged communities across Nigeria.</p>
+            {/* Top band */}
+            <div className="bg-primary px-8 py-6 text-white">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/70">Donate via bank transfer</p>
+              <p className="mt-1 text-lg font-semibold">Send your donation directly to our account</p>
+            </div>
+
+            {/* Account details */}
+            <div className="space-y-6 bg-background px-8 py-8">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Account Name</p>
+                <p className="mt-1 text-lg font-bold text-navy">Michael Dato Relief Foundation</p>
+              </div>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Bank</p>
+                <p className="mt-1 text-lg font-bold text-navy">Zenith Bank</p>
+              </div>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Account Number</p>
+                <div className="mt-1 flex items-center justify-between gap-4 rounded-xl bg-muted px-5 py-4">
+                  <span className="font-mono text-2xl font-extrabold tracking-widest text-navy">1015590135</span>
+                  <button
+                    onClick={copyAccount}
+                    aria-label="Copy account number"
+                    className="shrink-0 rounded-lg bg-primary px-4 py-2 text-xs font-bold text-white transition hover:bg-primary/90"
+                  >
+                    {copied ? "Copied ✓" : "Copy"}
+                  </button>
+                </div>
+              </div>
+              <p className="text-xs leading-5 text-muted-foreground">
+                After transferring, kindly send your name and amount to us on{" "}
+                <a href={contact.whatsapp} target="_blank" rel="noreferrer" className="font-semibold text-primary underline underline-offset-4">
+                  WhatsApp
+                </a>{" "}
+                so we can acknowledge your gift.
+              </p>
+            </div>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {audiences.map((item) => (
-              <article key={item.title} className="card-lift overflow-hidden rounded-xl border border-border bg-background shadow-sm">
-                <div className="img-zoom overflow-hidden">
-                  <img src={item.image} alt={item.alt} loading="lazy" width={1920} height={1280} className="aspect-[4/3] w-full object-cover" />
-                </div>
-                <div className="p-6">
-                  <h3 className="font-display text-lg font-bold text-navy">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.text}</p>
-                </div>
-              </article>
-            ))}
+
+          {/* CTAs */}
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={contact.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-[#1ebe5d]"
+            >
+              <MessageCircle className="size-4" aria-hidden="true" />
+              Confirm on WhatsApp
+            </a>
+            <a
+              href={`mailto:${contact.email}`}
+              className="flex w-full items-center justify-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-semibold text-navy transition hover:bg-muted"
+            >
+              <Mail className="size-4" aria-hidden="true" />
+              Email us instead
+            </a>
           </div>
         </div>
       </section>
 
-      <section className="px-5 py-16 sm:px-8 lg:py-24">
+      {/* ── Impact strip ── */}
+      <section className="bg-surface-warm px-5 py-14 sm:px-8">
         <div className="mx-auto max-w-[1260px]">
-          <div className="max-w-2xl">
-            <Eyebrow>Start a conversation</Eyebrow>
-            <h2 className="mt-5 font-display text-3xl font-bold leading-tight text-navy sm:text-4xl">
-              Let’s explore what we<br className="hidden sm:block" /> can do together.
-            </h2>
-            <p className="mt-4 text-base leading-7 text-muted-foreground">Tell us how you'd like to help. We welcome partnership inquiries and conversations about empowering the less privileged together.</p>
+          <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">What your donation funds</p>
+          <div className="mt-8 grid gap-6 sm:grid-cols-3">
+            {[
+              { icon: <BookOpen className="size-6" aria-hidden="true" />, label: "School fees & materials", text: "Keeps orphans and underprivileged children in school." },
+              { icon: <Users className="size-6" aria-hidden="true" />, label: "Skills training", text: "Empowers widows with vocational skills to earn a living." },
+              { icon: <Sprout className="size-6" aria-hidden="true" />, label: "Relief & outreach", text: "Delivers food, health checks, and essential supplies to communities." },
+            ].map((item) => (
+              <div key={item.label} className="flex gap-4 rounded-2xl bg-background p-6 shadow-sm">
+                <span className="mt-0.5 grid size-11 shrink-0 place-items-center rounded-xl bg-green-soft text-primary">{item.icon}</span>
+                <div>
+                  <p className="font-display font-bold text-navy">{item.label}</p>
+                  <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.text}</p>
+                </div>
+              </div>
+            ))}
           </div>
-          <div className="mt-10 max-w-3xl"><ContactForm /></div>
         </div>
       </section>
     </>
