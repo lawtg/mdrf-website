@@ -2379,7 +2379,6 @@ const galleryItems = [
   { src: '/1a/WhatsApp Image 2026-12-02 at 8.23.37 AM (2).jpeg', alt: 'MDRF team group photo at General Hospital Tafa LGA',               category: 'Health' },
   { src: '/1a/WhatsApp Image 2026-12-02 at 8.23.37 AM.jpeg',     alt: 'MDRF delivery kits programme closing',                             category: 'Health' },
   // ── Medical outreach ──
-  { src: '/MDRF/IMG-20230518-WA0045.jpg',   alt: 'Free health screening outreach — blood pressure check',          category: 'Health' },
   { src: '/MDRF/IMG-20230525-WA0055.jpg',   alt: 'MDRF health outreach — medical check for a community member',    category: 'Health' },
   { src: '/MDRF/IMG-20230601-WA0047.jpg',   alt: 'MDRF free health outreach — large turnout in the community',     category: 'Health' },
   { src: '/MDRF/IMG-20230601-WA0048.jpg',   alt: 'Medical team attending to patients at health outreach',          category: 'Health' },
